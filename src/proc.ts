@@ -1,6 +1,6 @@
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { delimiter, dirname, isAbsolute, join } from "node:path";
 
 export interface RunResult {
   readonly code: number;
@@ -23,6 +23,21 @@ export function scrubbedEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.Proces
   return { ...clean, CI: "1", NO_COLOR: "1", FORCE_COLOR: "0" };
 }
 
+/**
+ * Finds a program on PATH by absolute path. Windows looks in the working directory first, so starting
+ * plain "git" inside a repo under review could run a git.exe planted there.
+ */
+export function locate(program: string, path: string = process.env.PATH ?? ""): string {
+  if (isAbsolute(program)) return program;
+  const names = process.platform === "win32" ? [`${program}.exe`] : [program];
+  for (const folder of path.split(delimiter)) {
+    if (!isAbsolute(folder)) continue;
+    const found = names.map((name) => join(folder, name)).find((file) => existsSync(file));
+    if (found) return found;
+  }
+  throw new Error(`${program} was not found on PATH`);
+}
+
 function killTree(pid: number): void {
   if (process.platform === "win32") {
     const taskkill = join(process.env.SystemRoot ?? String.raw`C:\Windows`, "System32", "taskkill.exe");
@@ -38,8 +53,14 @@ function killTree(pid: number): void {
 
 /** Runs a program without a shell and never rejects: a failed start is reported as exit code 127. */
 export function run(command: string, args: readonly string[], options: RunOptions): Promise<RunResult> {
+  let program: string;
+  try {
+    program = locate(command);
+  } catch (error) {
+    return Promise.resolve({ code: 127, output: error instanceof Error ? error.message : String(error), timedOut: false });
+  }
   return new Promise((resolve) => {
-    const child = spawn(command, [...args], {
+    const child = spawn(program, [...args], {
       cwd: options.cwd,
       env: options.env ?? scrubbedEnv(),
       stdio: ["ignore", "pipe", "pipe"],

@@ -2,6 +2,9 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { locate } from "../src/proc.ts";
+
+const GIT = locate("git");
 
 export function tempDir(prefix = "custos-test-"): string {
   return mkdtempSync(join(tmpdir(), prefix));
@@ -13,7 +16,7 @@ export function removeDir(dir: string): void {
 }
 
 export function git(dir: string, ...args: string[]): string {
-  return execFileSync("git", args, { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  return execFileSync(GIT, args, { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 }
 
 export interface FixtureCommit {
@@ -39,7 +42,7 @@ export function createRepo(dir: string, commits: readonly FixtureCommit[]): stri
       writeFileSync(path, text);
     }
     git(dir, "add", "--all");
-    execFileSync("git", ["commit", "--quiet", "--no-verify", "-m", commit.subject], {
+    execFileSync(GIT, ["commit", "--quiet", "--no-verify", "-m", commit.subject], {
       cwd: dir,
       stdio: ["ignore", "pipe", "pipe"],
       env: { ...process.env, GIT_AUTHOR_DATE: commit.date, GIT_COMMITTER_DATE: commit.date },

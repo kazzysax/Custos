@@ -72,14 +72,29 @@ export function element(tag, className, text) {
   return node;
 }
 
-export async function load(path) {
-  // ?shift=name on any page picks a shift; without it the newest one is shown.
-  const shift = new URLSearchParams(location.search).get("shift");
-  const query = shift ? `?shift=${encodeURIComponent(shift)}` : "";
-  const response = await fetch(path + query);
+async function getJson(url) {
+  const response = await fetch(url);
   const body = await response.json();
   if (!response.ok) throw new Error(body.error ?? "Could not reach the office");
   return body;
+}
+
+// ?shift=name on any page picks a shift; without it the newest one is shown. The name is only
+// compared with the shifts the office lists, never put into a request itself.
+async function shiftQuery() {
+  const wanted = new URLSearchParams(location.search).get("shift");
+  if (!wanted) return "";
+  const shifts = await getJson("/api/shifts");
+  const index = shifts.findIndex((shift) => shift.name === wanted);
+  if (index === -1) throw new Error("There is no shift with that name");
+  return `?shift=${encodeURIComponent(shifts[index].name)}`;
+}
+
+let query;
+
+export async function load(path) {
+  query ??= shiftQuery();
+  return getJson(path + (await query));
 }
 
 export function clock(iso) {
