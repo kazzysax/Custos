@@ -14,7 +14,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RUNS = join(ROOT, "runs");
 const USAGE = `custos shift  --repo <url or path> --name <shift> [--hours 6] [--interval 15] [--replay] [--cut <sha>]
 custos report --name <shift>
-custos serve  [--port 4280]
+custos serve  [--name <shift>] [--port 4280]
 
 Run the same "shift" command again after a crash and it carries on from the last finished step.`;
 
@@ -80,7 +80,7 @@ if (command === "shift" && values.repo) {
   console.log(`Saved morning-report.md in ${shiftDir}`);
 } else if (command === "serve") {
   const port = positive(values.port, "port");
-  createOffice({ runsDir: RUNS, webDir: join(ROOT, "web") }).listen(port, "127.0.0.1", () => {
+  createOffice({ runsDir: RUNS, webDir: join(ROOT, "web"), ...(name ? { shift: name } : {}) }).listen(port, "127.0.0.1", () => {
     console.log(`The office is open at http://localhost:${port}`);
   });
 } else {

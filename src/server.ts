@@ -75,6 +75,8 @@ function file(response: ServerResponse, webDir: string, name: string): void {
 export interface ServerOptions {
   readonly runsDir: string;
   readonly webDir: string;
+  /** The shift to show. The newest one when absent. */
+  readonly shift?: string;
   readonly session?: () => Promise<GitHubSession | undefined>;
 }
 
@@ -93,8 +95,8 @@ export function createOffice(options: ServerOptions): Server {
       return;
     }
     // The request only selects from shifts found on disk. Its text never becomes part of a path.
-    const wanted = url.searchParams.get("shift");
-    const chosen = wanted === null ? all[0] : all.find((shift) => shift.name === wanted);
+    const wanted = url.searchParams.get("shift") ?? options.shift;
+    const chosen = wanted === undefined ? all[0] : all.find((shift) => shift.name === wanted);
     if (!chosen) {
       json(response, 404, { error: "No shift has run yet." });
       return;

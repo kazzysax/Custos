@@ -55,7 +55,7 @@ npm run custos -- shift --repo https://github.com/kazzysax/CEREBRA --name my-shi
 npm run custos -- serve
 ```
 
-Then open http://localhost:4280. Leave out `--replay` to watch a repo for new commits only. The repo picker uses the GitHub CLI's sign-in, so run `gh auth login` if it can't find you.
+Then open http://localhost:4280. It shows the newest shift; add `--name my-shift` to `serve` to pick one. Leave out `--replay` to watch a repo for new commits only. The repo picker uses the GitHub CLI's sign-in, so run `gh auth login` if it can't find you.
 
 **Pull the plug yourself:** `node scripts/pull-the-plug.mjs https://github.com/kazzysax/CEREBRA` starts a shift, kills it in the middle of a step, restarts it, and fails if any finished step ran again.
 
