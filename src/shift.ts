@@ -2,7 +2,7 @@ import { join } from "node:path";
 import { inspect } from "./checks.ts";
 import type { Crew } from "./crew.ts";
 import { replayWindows, type Repo } from "./git.ts";
-import { Ledger, readJson, readLedger, writeJsonAtomic } from "./ledger.ts";
+import { Ledger, readJson, readLedger, within, writeJsonAtomic } from "./ledger.ts";
 import { loadResult, runPass, type PassContext } from "./pass.ts";
 import type { Patcher } from "./repair.ts";
 import { buildReport, saveReport } from "./report.ts";
@@ -55,7 +55,7 @@ export async function planShift(options: ShiftOptions, repo: Repo, now: number):
  */
 export async function runShift(options: ShiftOptions, deps: ShiftDeps): Promise<void> {
   const { repo, now } = deps;
-  const shiftDir = join(deps.runsDir, options.name);
+  const shiftDir = within(deps.runsDir, options.name);
   const planFile = join(shiftDir, "plan.json");
   const existing = readJson<Plan>(planFile);
   const plan = existing ?? (await planShift(options, repo, now()));

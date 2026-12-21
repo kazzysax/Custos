@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { readJson, readLedger, writeJsonAtomic } from "./ledger.ts";
+import { readJson, readLedger, redact, writeJsonAtomic } from "./ledger.ts";
 import { loadResult, type PassResult } from "./pass.ts";
 import type { Plan } from "./shift.ts";
 import type { Finding, LedgerEntry } from "./types.ts";
@@ -161,5 +161,5 @@ export function toMarkdown(report: Report): string {
 export function saveReport(shiftDir: string, report: Report): void {
   mkdirSync(shiftDir, { recursive: true });
   writeJsonAtomic(join(shiftDir, "report.json"), report);
-  writeFileSync(join(shiftDir, "morning-report.md"), toMarkdown(report));
+  writeFileSync(join(shiftDir, "morning-report.md"), redact(toMarkdown(report)));
 }

@@ -1,6 +1,21 @@
 import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, writeSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import type { AgentName, LedgerEntry } from "./types.ts";
+
+const SECRET = /\b(?:sk-[\w-]{16,}|gh[a-z]_\w{20,}|github_pat_\w{20,}|AIza[\w-]{20,}|Bearer\s+[\w.~+/-]{16,})/g;
+
+/** Masks anything shaped like a credential. Ledgers get published, and tool output cannot be trusted. */
+export function redact(text: string): string {
+  return text.replaceAll(SECRET, "[redacted]");
+}
+
+/** Joins a name onto a folder and refuses any result outside that folder. */
+export function within(root: string, name: string): string {
+  const base = resolve(root);
+  const target = resolve(base, name);
+  if (!target.startsWith(base + sep)) throw new Error(`"${name}" is not inside ${base}`);
+  return target;
+}
 
 function writeDurably(file: string, flags: "a" | "w", text: string): void {
   mkdirSync(dirname(file), { recursive: true });
@@ -16,7 +31,7 @@ function writeDurably(file: string, flags: "a" | "w", text: string): void {
 /** Writes JSON so that a kill at any moment leaves either the old file or the new one, never half. */
 export function writeJsonAtomic(file: string, value: unknown): void {
   const temporary = `${file}.tmp`;
-  writeDurably(temporary, "w", JSON.stringify(value, null, 2));
+  writeDurably(temporary, "w", redact(JSON.stringify(value, null, 2)));
   renameSync(temporary, file);
 }
 
@@ -63,7 +78,7 @@ export class Ledger {
       message,
       ...(data ? { data } : {}),
     };
-    writeDurably(this.file, "a", `${JSON.stringify(entry)}\n`);
-    console.log(`${entry.ts.slice(11, 19)} ${agent.padEnd(9)} ${message}`);
+    writeDurably(this.file, "a", `${redact(JSON.stringify(entry))}\n`);
+    process.stdout.write(`${entry.ts.slice(11, 19)} ${agent.padEnd(9)} ${redact(message)}\n`);
   }
 }

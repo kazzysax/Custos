@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createServer, type Server, type ServerResponse } from "node:http";
 import { extname, join } from "node:path";
-import { readJson, readLedger } from "./ledger.ts";
+import { readJson, readLedger, within } from "./ledger.ts";
 import { run } from "./proc.ts";
 import { buildReport } from "./report.ts";
 import type { Plan } from "./shift.ts";
@@ -13,7 +13,6 @@ const TYPES: Record<string, string> = {
   ".svg": "image/svg+xml",
 };
 const PAGES: Record<string, string> = { "/": "index.html", "/studio": "studio.html", "/report": "report.html" };
-const SHIFT_NAME = /^[a-z0-9][a-z0-9-]{0,63}$/i;
 
 export interface GitHubSession {
   readonly login: string;
@@ -36,7 +35,13 @@ export async function githubSession(): Promise<GitHubSession | undefined> {
   };
 }
 
-function shifts(runsDir: string): Array<{ name: string; source: string; startedAt: string }> {
+interface ShiftEntry {
+  readonly name: string;
+  readonly source: string;
+  readonly startedAt: string;
+}
+
+function shifts(runsDir: string): ShiftEntry[] {
   if (!existsSync(runsDir)) return [];
   return readdirSync(runsDir)
     .flatMap((name) => {
@@ -87,12 +92,14 @@ export function createOffice(options: ServerOptions): Server {
       json(response, 200, all);
       return;
     }
-    const name = url.searchParams.get("shift") ?? all[0]?.name ?? "";
-    if (!SHIFT_NAME.test(name) || !all.some((shift) => shift.name === name)) {
+    // The request only selects from shifts found on disk. Its text never becomes part of a path.
+    const wanted = url.searchParams.get("shift");
+    const chosen = wanted === null ? all[0] : all.find((shift) => shift.name === wanted);
+    if (!chosen) {
       json(response, 404, { error: "No shift has run yet." });
       return;
     }
-    const dir = join(options.runsDir, name);
+    const dir = within(options.runsDir, chosen.name);
     if (url.pathname === "/api/report") json(response, 200, buildReport(dir));
     else if (url.pathname === "/api/ledger") json(response, 200, readLedger(join(dir, "ledger.jsonl")));
     else json(response, 404, { error: "Not found" });

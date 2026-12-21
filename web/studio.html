@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio · Custos</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/studio.js"></script>
+</head>
+<body class="studio">
+  <aside class="side">
+    <a class="brand" href="/"><img src="/mark.svg" alt="" width="28" height="28">Custos</a>
+    <a class="on" href="/studio" aria-current="page">Studio</a>
+    <a href="/report">Report</a>
+    <button type="button" id="open-repos">Repos</button>
+    <div id="account" class="account"></div>
+  </aside>
+  <main class="floor">
+    <header>
+      <div><h1>The night shift</h1><p id="status">Opening the office…</p></div>
+      <span id="lamp" class="lamp">Off</span>
+    </header>
+    <div id="room" class="room"></div>
+    <div class="scrub">
+      <button type="button" id="play" aria-label="Replay the night">Replay</button>
+      <input type="range" id="time" min="0" max="0" value="0" aria-label="Moment in the shift">
+      <output id="moment"></output>
+    </div>
+    <ul id="strip" class="strip"></ul>
+  </main>
+  <aside class="board">
+    <h2>Tickets</h2>
+    <div id="tickets"></div>
+    <h2>Log</h2>
+    <ol id="log"></ol>
+  </aside>
+  <dialog id="repos">
+    <form method="dialog"><h2>Choose a repo for tonight</h2><button aria-label="Close">Close</button></form>
+    <input id="repo" type="text" placeholder="Paste a repo URL or search yours" autocomplete="off" spellcheck="false" aria-label="Repo">
+    <ul id="repo-list"></ul>
+    <div id="start" hidden><p>Run this in the Custos folder to start the shift:</p><code id="command"></code><button type="button" id="copy">Copy</button></div>
+  </dialog>
+</body>
+</html>

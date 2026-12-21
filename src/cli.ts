@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { Crew } from "./crew.ts";
 import { Repo } from "./git.ts";
-import { buildReport, saveReport, toMarkdown } from "./report.ts";
+import { within } from "./ledger.ts";
+import { buildReport, saveReport } from "./report.ts";
 import { tirionPatcher } from "./repair.ts";
 import { createOffice } from "./server.ts";
 import { runShift } from "./shift.ts";
@@ -51,7 +52,7 @@ if ((command === "shift" || command === "report") && !/^[a-z0-9][a-z0-9-]*$/i.te
 
 if (command === "shift" && values.repo) {
   if (!process.env.OPENROUTER_API_KEY && !process.env.CUSTOS_MODEL) throw new Error("Set OPENROUTER_API_KEY first");
-  const clone = join(ROOT, "work", name);
+  const clone = within(join(ROOT, "work"), name);
   await runShift(
     {
       name,
@@ -74,9 +75,9 @@ if (command === "shift" && values.repo) {
     },
   );
 } else if (command === "report") {
-  const report = buildReport(join(RUNS, name));
-  saveReport(join(RUNS, name), report);
-  console.log(toMarkdown(report));
+  const shiftDir = within(RUNS, name);
+  saveReport(shiftDir, buildReport(shiftDir));
+  console.log(`Saved morning-report.md in ${shiftDir}`);
 } else if (command === "serve") {
   const port = positive(values.port, "port");
   createOffice({ runsDir: RUNS, webDir: join(ROOT, "web") }).listen(port, "127.0.0.1", () => {

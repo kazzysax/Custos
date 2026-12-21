@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custos: ship by day, Custos works the night</title>
+  <meta name="description" content="A crew of agents that reviews the day's commits overnight, fixes what broke and leaves a morning report.">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/landing.js"></script>
+</head>
+<body class="landing">
+  <header class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <nav>
+      <a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30">Custos</a>
+      <a href="/report">Morning report</a>
+    </nav>
+    <div class="pitch">
+      <h1>Ship by day. Custos works the night.</h1>
+      <p>Seven agents check every commit you made today, fix what broke, and leave a report on your desk by morning.</p>
+      <a class="button" href="/studio">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        Continue with GitHub
+      </a>
+    </div>
+    <div id="crew" aria-label="The crew"></div>
+  </header>
+
+  <main>
+    <section class="story">
+      <h2>A commit can pass every test and still break your build</h2>
+      <p>This one did. On 22 September, commit <code>4f40b0c</code> in Cerebra passed all 34 tests, then failed on deploy. We replayed that day as if the shift had started right after it.</p>
+      <ol class="shift">
+        <li><b>QA</b><span>Tests pass, but the type-check fails.</span></li>
+        <li><b>Detective</b><span>The baseline was clean, so <code>4f40b0c</code> did it.</span></li>
+        <li><b>Engineer</b><span>Writes the work order. Tirion changes one file.</span></li>
+        <li><b>Reviewer</b><span>Reruns everything five times, reads the diff, approves.</span></li>
+        <li><b>You</b><span>Merge the branch, or don't. Custos can't push.</span></li>
+      </ol>
+    </section>
+
+    <section class="plug">
+      <div>
+        <h2>Pull the plug. It picks up at the same step.</h2>
+        <p>Omega checkpoints the shift after every step. Kill the process, start it again, and finished work stays finished.</p>
+      </div>
+      <pre aria-label="Log from a real restart drill"><span class="dim">qa</span>        Checking baseline c912840
+<span class="cut">process killed</span>
+<span class="dim">foreman</span>   The process restarted. Picking the shift back up
+<span class="dim">foreman</span>   Power is back. 1 steps already done,
+          resuming at qa_baseline
+<span class="dim">qa</span>        baseline c912840: clean, 16 tests passed</pre>
+    </section>
+
+    <section id="proof" class="proof" hidden>
+      <span>Latest report</span>
+      <h2></h2>
+      <p></p>
+      <a class="button light" href="/report">Read the morning report</a>
+    </section>
+  </main>
+  <footer>Agents run on Omega. Repairs are written by Tirion. Custos's own code is checked by SonarQube Cloud.</footer>
+</body>
+</html>
