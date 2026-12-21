@@ -8,6 +8,9 @@ import type { Patcher } from "./repair.ts";
 import { buildReport, saveReport } from "./report.ts";
 import type { Window } from "./types.ts";
 
+const PASS_TRIES = 2;
+const RETRY_PAUSE_MS = 60_000;
+
 export interface ShiftOptions {
   readonly name: string;
   readonly source: string;
@@ -76,14 +79,21 @@ export async function runShift(options: ShiftOptions, deps: ShiftDeps): Promise<
   const refresh = (): void => saveReport(shiftDir, buildReport(shiftDir));
 
   const attempt = async (window: Window): Promise<void> => {
-    const failed = readLedger(ledger.file).some((entry) => entry.pass === window.id && entry.event === "pass-failed");
-    if (failed || loadResult(shiftDir, window.id)) return;
+    if (loadResult(shiftDir, window.id)) return;
     const started = now();
-    try {
-      await runPass(window, context);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      ledger.log("foreman", window.id, "pass-failed", `Pass failed: ${message.slice(0, 500)}`);
+    let failures = readLedger(ledger.file).filter((entry) => entry.pass === window.id && entry.event === "pass-failed").length;
+    if (failures >= PASS_TRIES) return;
+    // A retry resumes at the step that failed, so a dropped connection costs one step and not the pass.
+    while (failures < PASS_TRIES) {
+      try {
+        await runPass(window, context);
+        break;
+      } catch (error) {
+        failures += 1;
+        const message = error instanceof Error ? error.message : String(error);
+        ledger.log("foreman", window.id, "pass-failed", `Pass failed, try ${failures} of ${PASS_TRIES}: ${message.slice(0, 500)}`);
+        if (failures < PASS_TRIES) await deps.sleep(RETRY_PAUSE_MS);
+      }
     }
     refresh();
     await deps.sleep(Math.max(0, Math.min(interval - (now() - started), end - now())));

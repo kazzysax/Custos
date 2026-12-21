@@ -239,6 +239,5 @@ $("#copy").addEventListener("click", async () => {
   await navigator.clipboard.writeText($("#command").textContent);
   $("#copy").textContent = "Copied";
 });
-signIn();
-await refresh();
+await Promise.all([signIn(), refresh()]);
 setInterval(refresh, 3_000);

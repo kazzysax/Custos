@@ -5,7 +5,7 @@ import { loadResult, type PassResult } from "./pass.ts";
 import type { Plan } from "./shift.ts";
 import type { Finding, LedgerEntry } from "./types.ts";
 
-export type CommitStatus = "safe" | "broken" | "fix ready" | "healed" | "flaky";
+export type CommitStatus = "safe" | "broken" | "fix ready" | "healed" | "still failing" | "flaky";
 
 export interface CommitRow {
   readonly short: string;
@@ -56,6 +56,13 @@ function rowsFor(result: PassResult): CommitRow[] {
     if (fixed) return { ...base, status: "fix ready", note: noteFor(fixed, "fix ready", result) };
     if (healed) return { ...base, status: "healed", note: noteFor(healed, "healed", result) };
     const health = result.healths.find((item) => item.sha === commit.sha);
+    // Not this commit's doing, but its code still does not pass, so it must not be called safe.
+    const inherited = health?.checks.find((check) => check.outcome === "fail");
+    if (inherited) {
+      const origin = result.findings.find((finding) => finding.check === inherited.name)?.culprit;
+      const from = result.commits.find((item) => item.sha === origin)?.short ?? "before this window";
+      return { ...base, status: "still failing", note: `Carries the ${inherited.name} failure from ${from}` };
+    }
     const flaky = health?.checks.find((check) => check.outcome === "flaky");
     if (flaky) return { ...base, status: "flaky", note: `"${flaky.name}" failed ${flaky.failures} of ${flaky.runs} runs` };
     return { ...base, status: "safe", note: `${health?.testsPassed ?? 0} tests passed` };
@@ -81,6 +88,7 @@ function verdictFor(rows: readonly CommitRow[]): string {
   const parts = [`${count("safe")} of ${plural(rows.length, "commit")} safe`];
   if (count("fix ready")) parts.push(`${plural(count("fix ready"), "fix")} ready for you to merge`.replace("fixs", "fixes"));
   if (count("broken")) parts.push(`${count("broken")} still broken`);
+  if (count("still failing")) parts.push(`${count("still failing")} built on a broken one`);
   if (count("flaky")) parts.push(`${count("flaky")} with flaky tests`);
   if (count("healed")) parts.push(`${count("healed")} broke and were repaired by a later commit`);
   return `${parts.join(", ")}.`;
@@ -95,7 +103,7 @@ export function buildReport(shiftDir: string): Report {
   const results = passes.flatMap((pass) => loadResult(shiftDir, pass) ?? []);
   const commits = results.flatMap(rowsFor);
   const failedPasses = entries
-    .filter((entry) => entry.event === "pass-failed")
+    .filter((entry) => entry.event === "pass-failed" && !results.some((result) => result.pass === entry.pass))
     .map((entry) => ({ pass: entry.pass, message: entry.message }));
   const lastEventAt = entries.at(-1)?.ts ?? plan.startedAt;
   const resumes = entries.filter((entry) => entry.event === "clock-in-again").length;

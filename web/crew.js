@@ -74,7 +74,9 @@ export function element(tag, className, text) {
 
 export async function load(path) {
   // ?shift=name on any page picks a shift; without it the newest one is shown.
-  const response = await fetch(path + location.search);
+  const shift = new URLSearchParams(location.search).get("shift");
+  const query = shift ? `?shift=${encodeURIComponent(shift)}` : "";
+  const response = await fetch(path + query);
   const body = await response.json();
   if (!response.ok) throw new Error(body.error ?? "Could not reach the office");
   return body;

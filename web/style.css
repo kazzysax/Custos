@@ -173,7 +173,7 @@ dialog form button, #copy { border: 0; border-radius: 9px; padding: 7px 13px; ba
 .report td code { margin-right: 10px; font-weight: 600; }
 .report td:last-child { width: 32%; color: var(--soft); }
 mark { padding: 3px 10px; border-radius: 7px; background: #e2f4ea; color: #14613b; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
-mark.broken { background: #fbd9e0; color: #8e1f38; }
+mark.broken, mark.still-failing { background: #fbd9e0; color: #8e1f38; }
 mark.fix-ready { background: #ffe9c4; color: #7a4b00; }
 mark.healed, mark.flaky { background: #e8e4fa; color: #45379b; }
 .note { margin-top: 30px; color: var(--soft); }

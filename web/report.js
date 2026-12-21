@@ -1,6 +1,6 @@
 import { blob, clock, element, load } from "./crew.js";
 
-const ORDER = ["broken", "fix ready", "flaky", "healed", "safe"];
+const ORDER = ["broken", "fix ready", "still failing", "flaky", "healed", "safe"];
 
 function diffView(diff) {
   const pre = element("pre", "diff");
