@@ -128,6 +128,8 @@ export interface ServerOptions {
   readonly shift?: string;
   readonly session?: () => Promise<GitHubSession | undefined>;
   readonly start?: (order: Order, onCrash: (reason: string) => void) => void;
+  /** Shares a shift that was stopped from the page. */
+  readonly publish?: (shiftDir: string) => Promise<void>;
 }
 
 /** The office: shows any shift from its ledger, and can start or stop one. */
@@ -183,6 +185,7 @@ export function createOffice(options: ServerOptions): Server {
         ended.add(current.name);
         stop(current.pid);
         new Ledger(within(runsDir, current.name), current.name).log("foreman", "shift", "stopped", "You ended the shift early");
+        options.publish?.(within(runsDir, current.name)).catch(console.error);
       }
       json(response, 200, { stopped: current?.name ?? null });
       return;

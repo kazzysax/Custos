@@ -1,10 +1,10 @@
 import { spawn } from "node:child_process";
 import { closeSync, mkdirSync, openSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { parseRepo, slugOf } from "./github.ts";
 import { readLedger, redact, within } from "./ledger.ts";
 import { killTree } from "./proc.ts";
 
-const GITHUB = /^(?:https:\/\/github\.com\/)?([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([A-Za-z0-9._-]{1,100}?)(?:\.git)?\/?$/;
 const MOST_COMMITS = 30;
 const MOST_HOURS = 24;
 
@@ -17,10 +17,10 @@ export interface Order {
 /** Turns what someone typed into a command line, accepting only GitHub repos and sane numbers. */
 export function planOrder(input: unknown, now: Date): Order {
   const { repo, commits, hours } = (input ?? {}) as Record<string, unknown>;
-  const match = typeof repo === "string" ? GITHUB.exec(repo.trim()) : null;
-  if (!match?.[1] || !match[2] || /^\.+$/.test(match[2])) throw new Error("Enter a GitHub repo, such as owner/name");
-  const url = `https://github.com/${match[1]}/${match[2]}`;
-  const slug = match[2].toLowerCase().replaceAll(/[^a-z0-9]+/g, "-").replaceAll(/(?:^-)|(?:-$)/g, "") || "repo";
+  const found = parseRepo(repo);
+  if (!found) throw new Error("Enter a GitHub repo, such as owner/name");
+  const { url } = found;
+  const slug = slugOf(found.repo);
   const stamp = now.toISOString().slice(5, 19).replaceAll(/\D/g, "");
   const base = ["shift", "--repo", url, "--name", `${slug}-${stamp}`];
   if (hours !== undefined) {

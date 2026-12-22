@@ -5,17 +5,9 @@ import { readJson, readLedger, redact, writeJsonAtomic } from "./ledger.ts";
 import { loadResult, type PassResult } from "./pass.ts";
 import type { Plan } from "./shift.ts";
 import type { Finding, LedgerEntry } from "./types.ts";
+import { verdictFor, type CommitRow, type CommitStatus } from "./verdict.ts";
 
-export type CommitStatus = "safe" | "broken" | "fix ready" | "healed" | "still failing" | "flaky";
-
-export interface CommitRow {
-  readonly short: string;
-  readonly subject: string;
-  readonly date: string;
-  readonly pass: string;
-  readonly status: CommitStatus;
-  readonly note: string;
-}
+export type { CommitRow, CommitStatus } from "./verdict.ts";
 
 export interface Report {
   readonly shift: string;
@@ -79,22 +71,6 @@ function longestGap(entries: readonly LedgerEntry[]): number {
     longest = Math.max(longest, gap);
   }
   return Math.round(longest / 60_000);
-}
-
-function plural(count: number, noun: string): string {
-  return `${count} ${noun}${count === 1 ? "" : "s"}`;
-}
-
-function verdictFor(rows: readonly CommitRow[]): string {
-  if (rows.length === 0) return "No commits reviewed yet.";
-  const count = (status: CommitStatus): number => rows.filter((row) => row.status === status).length;
-  const parts = [`${count("safe")} of ${plural(rows.length, "commit")} safe`];
-  if (count("fix ready")) parts.push(`${plural(count("fix ready"), "fix")} ready for you to merge`.replace("fixs", "fixes"));
-  if (count("broken")) parts.push(`${count("broken")} still broken`);
-  if (count("still failing")) parts.push(`${count("still failing")} built on a broken one`);
-  if (count("flaky")) parts.push(`${count("flaky")} with flaky tests`);
-  if (count("healed")) parts.push(`${count("healed")} broke and were repaired by a later commit`);
-  return `${parts.join(", ")}.`;
 }
 
 /** Everything in the report is computed from saved evidence. Only `summary` is written by a model. */

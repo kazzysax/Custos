@@ -12,3 +12,5 @@ dist/
 work/
 runs/probe/
 runs/drill-*/
+runs/**/publish.json
+runs/**/console.log

@@ -328,9 +328,10 @@ $("#repo").addEventListener("blur", () => {
 await Promise.all([openOffice(), refresh()]);
 if (entries.length > 0) render(current());
 if (hosted) {
-  // A hosted copy only shows saved shifts: the crew works on the owner's machine.
+  // The public site has no crew of its own. It shows what crews elsewhere publish.
   $("#order").hidden = true;
-  $("#account").textContent = "View only. These are saved shifts from a real crew";
+  $("#account").textContent = "View only. Shifts appear here as crews work on them";
+  setInterval(refresh, 30_000);
 } else {
   setInterval(refresh, 2_500);
   await signIn();

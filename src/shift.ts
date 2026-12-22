@@ -23,6 +23,8 @@ export interface ShiftOptions {
   readonly reruns: number;
   readonly verifyRuns: number;
   readonly maxAttempts: number;
+  /** Keep this shift off the public site. */
+  readonly private?: boolean;
 }
 
 export interface Plan extends ShiftOptions {
@@ -39,6 +41,8 @@ export interface ShiftDeps {
   readonly patcher: Patcher;
   readonly sleep: (ms: number) => Promise<void>;
   readonly now: () => number;
+  /** Shares the shift as it stands. Called after every pass and at the end. */
+  readonly publish?: (shiftDir: string) => Promise<void>;
 }
 
 async function recentWindow(repo: Repo, head: string, count: number): Promise<Window[]> {
@@ -93,7 +97,10 @@ export async function runShift(options: ShiftOptions, deps: ShiftDeps): Promise<
   };
   const end = plan.last ? Number.POSITIVE_INFINITY : Date.parse(plan.endsAt);
   const interval = plan.last ? 0 : plan.intervalMinutes * 60_000;
-  const refresh = (): void => saveReport(shiftDir, buildReport(shiftDir));
+  const refresh = async (): Promise<void> => {
+    saveReport(shiftDir, buildReport(shiftDir));
+    await deps.publish?.(shiftDir);
+  };
 
   const attempt = async (window: Window): Promise<void> => {
     if (loadResult(shiftDir, window.id)) return;
@@ -112,7 +119,7 @@ export async function runShift(options: ShiftOptions, deps: ShiftDeps): Promise<
         if (failures < PASS_TRIES) await deps.sleep(RETRY_PAUSE_MS);
       }
     }
-    refresh();
+    await refresh();
     await deps.sleep(Math.max(0, Math.min(interval - (now() - started), end - now())));
   };
 
@@ -124,7 +131,7 @@ export async function runShift(options: ShiftOptions, deps: ShiftDeps): Promise<
     const started = now();
     const fresh = await patrol(plan, context);
     if (fresh) await attempt(fresh);
-    refresh();
+    await refresh();
     await deps.sleep(Math.max(0, Math.min(interval - (now() - started), end - now())));
   }
 
@@ -132,7 +139,7 @@ export async function runShift(options: ShiftOptions, deps: ShiftDeps): Promise<
   const summary = await deps.crew.ask("scribe", JSON.stringify(report.facts));
   writeJsonAtomic(join(shiftDir, "summary.json"), summary.live ? summary.text : "");
   ledger.log("foreman", "shift", "clock-out", "Shift over. The morning report is on your desk");
-  refresh();
+  await refresh();
 }
 
 /** Between passes: look for new commits; when there are none, keep hunting flaky tests on the head. */

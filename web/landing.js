@@ -54,6 +54,7 @@ function drawRelay() {
 const MOST_JOBS = 6;
 
 function outcomeOf(report) {
+  if (report.running) return ["healed", "On shift now"];
   const fixes = report.results.flatMap((result) => result.fixes).filter((fix) => fix.verdict === "verified").length;
   if (fixes > 0) return ["fix-ready", fixes === 1 ? "Fix ready" : `${fixes} fixes ready`];
   if (report.commits.some(({ status }) => status === "broken" || status === "still failing")) return ["broken", "Needs a look"];
@@ -65,8 +66,10 @@ function jobRow(report) {
   const link = element("a");
   link.href = `/report#${encodeURIComponent(report.shift)}`;
   const day = new Date(report.startedAt).toLocaleDateString([], { day: "numeric", month: "short" });
+  const [owner, name] = report.source.split(/[\\/]/).slice(-2);
+  const when = `${day}, ${clock(report.startedAt)}`;
   const repo = element("div");
-  repo.append(element("b", "", report.source.split(/[\\/]/).at(-1)), element("span", "", `${day}, ${clock(report.startedAt)}`));
+  repo.append(element("b", "", name ?? owner), element("span", "", report.source.startsWith("https://github.com/") ? `${owner}, ${when}` : when));
   const outcome = element("div");
   outcome.append(element("p", "", report.verdict));
   if (report.replayed) outcome.append(element("span", "", "Replay of past commits"));
@@ -84,7 +87,7 @@ async function showWork() {
     const { shifts } = await load("/api/shifts");
     const found = await Promise.allSettled(shifts.slice(0, MOST_JOBS * 2).map((shift) => load("/api/report", shift.name)));
     const reports = found.flatMap((result) => (result.status === "fulfilled" ? [result.value] : []))
-      .filter((report) => !report.running && report.commits.length > 0);
+      .filter((report) => report.commits.length > 0);
     document.querySelector("#jobs").append(...reports.slice(0, MOST_JOBS).map(jobRow));
     work.hidden = reports.length === 0;
   } catch {

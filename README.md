@@ -57,6 +57,17 @@ npm run custos -- serve
 
 Then open http://localhost:4280. It shows the newest shift; add `--name my-shift` to `serve` to pick one. Leave out `--replay` to watch a repo for new commits only. The repo picker uses the GitHub CLI's sign-in, so run `gh auth login` if it can't find you.
 
+### The public site
+
+Shifts on **public GitHub repos** are published to [custos-coral.vercel.app](https://custos-coral.vercel.app) after every pass: the commit results, the findings, the patches and the crew's log. This is on by default.
+
+- Add `--private` to a shift, or set `CUSTOS_PRIVATE=1`, to keep everything on your machine.
+- Custos asks GitHub, without signing in, whether the repo is public before it sends anything. Private repos and local folders are never published.
+- Credentials and your home folder's path are masked first.
+- `npm run custos -- publish --name my-shift --remove` takes a shift down again.
+
+The site checks that the repo and its latest commits exist on GitHub. It can't prove that a shift ran as reported.
+
 **Pull the plug yourself:** `node scripts/pull-the-plug.mjs https://github.com/kazzysax/CEREBRA` starts a shift, kills it in the middle of a step, restarts it, and fails if any finished step ran again.
 
 ## Limits

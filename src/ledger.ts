@@ -1,13 +1,9 @@
 import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, writeSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
+import { redact } from "./redact.ts";
 import type { AgentName, LedgerEntry } from "./types.ts";
 
-const SECRET = /\b(?:sk-[\w-]{16,}|gh[a-z]_\w{20,}|github_pat_\w{20,}|AIza[\w-]{20,}|Bearer\s+[\w.~+/-]{16,})/g;
-
-/** Masks anything shaped like a credential. Ledgers get published, and tool output cannot be trusted. */
-export function redact(text: string): string {
-  return text.replaceAll(SECRET, "[redacted]");
-}
+export { redact } from "./redact.ts";
 
 /** Joins a name onto a folder and refuses any result outside that folder. */
 export function within(root: string, name: string): string {

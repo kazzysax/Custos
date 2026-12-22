@@ -5,6 +5,7 @@ import { parseArgs } from "node:util";
 import { Crew } from "./crew.ts";
 import { Repo } from "./git.ts";
 import { within } from "./ledger.ts";
+import { publishShift, unpublishShift } from "./publish.ts";
 import { buildReport, saveReport } from "./report.ts";
 import { tirionPatcher } from "./repair.ts";
 import { createOffice } from "./server.ts";
@@ -12,11 +13,16 @@ import { runShift } from "./shift.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RUNS = join(ROOT, "runs");
-const USAGE = `custos shift  --repo <url or path> --name <shift> [--last 8 | --hours 6] [--interval 15] [--replay] [--cut <sha>]
+const USAGE = `custos shift  --repo <url or path> --name <shift> [--last 8 | --hours 6] [--interval 15] [--replay] [--cut <sha>] [--private]
 custos report --name <shift>
 custos serve  [--name <shift>] [--port 4280]
+custos publish --name <shift> [--repo <GitHub repo>] [--remove]
+
+Shifts on public GitHub repos appear on the public site as they run. Use --private, or set CUSTOS_PRIVATE=1, to keep them here.
 
 Run the same "shift" command again after a crash and it carries on from the last finished step.`;
+
+const site = process.env.CUSTOS_SITE ? { site: process.env.CUSTOS_SITE } : {};
 
 function tirionBinary(): string {
   if (process.env.TIRION_BIN) return process.env.TIRION_BIN;
@@ -42,12 +48,16 @@ const { positionals, values } = parseArgs({
     replay: { type: "boolean", default: false },
     cut: { type: "string", multiple: true, default: [] },
     port: { type: "string", default: "4280" },
+    private: { type: "boolean", default: false },
+    remove: { type: "boolean", default: false },
   },
 });
 
+const share = async (shiftDir: string): Promise<void> => console.log(await publishShift(shiftDir, site));
+
 const [command] = positionals;
 const name = values.name ?? "";
-if ((command === "shift" || command === "report") && !/^[a-z0-9][a-z0-9-]*$/i.test(name)) {
+if (["shift", "report", "publish"].includes(command ?? "") && !/^[a-z0-9][a-z0-9-]*$/i.test(name)) {
   throw new Error("--name is required: letters, numbers and dashes");
 }
 
@@ -66,6 +76,7 @@ if (command === "shift" && values.repo) {
       reruns: positive(values.reruns, "reruns"),
       verifyRuns: 5,
       maxAttempts: 2,
+      private: values.private || process.env.CUSTOS_PRIVATE === "1",
     },
     {
       runsDir: RUNS,
@@ -74,15 +85,19 @@ if (command === "shift" && values.repo) {
       patcher: tirionPatcher(tirionBinary()),
       sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
       now: Date.now,
+      publish: share,
     },
   );
 } else if (command === "report") {
   const shiftDir = within(RUNS, name);
   saveReport(shiftDir, buildReport(shiftDir));
   console.log(`Saved morning-report.md in ${shiftDir}`);
+} else if (command === "publish") {
+  const options = { ...site, ...(values.repo ? { source: values.repo } : {}) };
+  console.log(await (values.remove ? unpublishShift : publishShift)(within(RUNS, name), options));
 } else if (command === "serve") {
   const port = positive(values.port, "port");
-  createOffice({ runsDir: RUNS, webDir: join(ROOT, "web"), ...(name ? { shift: name } : {}) }).listen(port, "127.0.0.1", () => {
+  createOffice({ runsDir: RUNS, webDir: join(ROOT, "web"), publish: share, ...(name ? { shift: name } : {}) }).listen(port, "127.0.0.1", () => {
     console.log(`The office is open at http://localhost:${port}`);
   });
 } else {
