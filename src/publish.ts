@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { isPublic, parseRepo, publicName, type RepoName } from "./github.ts";
+import { isPublic, parseRepo, type RepoName } from "./github.ts";
 import { readJson, readLedger, redact, writeJsonAtomic } from "./ledger.ts";
 import { buildReport } from "./report.ts";
 import type { Plan } from "./shift.ts";
@@ -65,9 +65,8 @@ export async function publishShift(shiftDir: string, options: PublishOptions = {
       return data ? { ...entry, data: rest } : entry;
     });
     const body = redact(hideHome(JSON.stringify({ report: { ...report, source: repo.url, results }, ledger }), options.home ?? homedir()));
-    const key = keyFor(shiftDir);
-    await post(options, JSON.stringify({ ...JSON.parse(body), key }));
-    return `Published at ${options.site ?? PUBLIC_SITE}/report#${publicName(key, repo, Date.parse(report.startedAt))}`;
+    await post(options, JSON.stringify({ ...JSON.parse(body), key: keyFor(shiftDir) }));
+    return `Published. It is under Recent work at ${options.site ?? PUBLIC_SITE}`;
   } catch (error) {
     return `Not published: ${error instanceof Error ? error.message : String(error)}`;
   }

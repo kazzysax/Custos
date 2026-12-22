@@ -44,7 +44,7 @@ afterEach(() => {
 
 describe("publishShift", () => {
   it("sends the shift without this machine's paths or process id, and keeps its key", async () => {
-    expect(await publishShift(dir, options)).toMatch(/^Published at http:\/\/site\.test\/report#hello-[0-9a-f]{12}$/);
+    expect(await publishShift(dir, options)).toBe("Published. It is under Recent work at http://site.test");
     await publishShift(dir, options);
     expect(sent[0]?.url).toBe("http://site.test/api/publish");
     expect(sent[0]?.body.key).toBe(sent[1]?.body.key);
