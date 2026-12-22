@@ -32,7 +32,7 @@ beforeEach(() => {
     fetch: (url, init) => {
       const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
       sent.push({ url: String(url), body });
-      return Promise.resolve(Response.json(body.remove ? { removed: "hello-1" } : { name: "hello-1" }));
+      return Promise.resolve(Response.json({}));
     },
   };
 });
@@ -44,7 +44,7 @@ afterEach(() => {
 
 describe("publishShift", () => {
   it("sends the shift without this machine's paths or process id, and keeps its key", async () => {
-    expect(await publishShift(dir, options)).toBe("Published at http://site.test/report#hello-1");
+    expect(await publishShift(dir, options)).toMatch(/^Published at http:\/\/site\.test\/report#hello-[0-9a-f]{12}$/);
     await publishShift(dir, options);
     expect(sent[0]?.url).toBe("http://site.test/api/publish");
     expect(sent[0]?.body.key).toBe(sent[1]?.body.key);
@@ -65,13 +65,13 @@ describe("publishShift", () => {
 
   it("reports trouble instead of throwing", async () => {
     expect(await publishShift(dir, { ...options, fetch: () => Promise.reject(new Error("offline")) })).toBe("Not published: offline");
-    expect(await publishShift(dir, { ...options, fetch: () => Promise.resolve(Response.json({ error: "too busy" }, { status: 502 })) })).toBe("Not published: too busy");
+    expect(await publishShift(dir, { ...options, fetch: () => Promise.resolve(Response.json({ error: "too busy" }, { status: 502 })) })).toBe("Not published: the site is having trouble");
     expect(await publishShift(join(dir, "missing"), options)).toMatch(/^Not published: No shift found/);
   });
 
   it("takes a shift down with the same key", async () => {
     await publishShift(dir, options);
-    expect(await unpublishShift(dir, options)).toBe("Removed hello-1");
+    expect(await unpublishShift(dir, options)).toBe("Removed from the public site");
     expect(sent[1]?.body).toMatchObject({ remove: true, key: sent[0]?.body.key });
   });
 });

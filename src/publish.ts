@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { isPublic, parseRepo, type RepoName } from "./github.ts";
+import { isPublic, parseRepo, publicName, type RepoName } from "./github.ts";
 import { readJson, readLedger, redact, writeJsonAtomic } from "./ledger.ts";
 import { buildReport } from "./report.ts";
 import type { Plan } from "./shift.ts";
@@ -34,14 +34,19 @@ function keyFor(shiftDir: string): string {
   return key;
 }
 
-async function post(options: PublishOptions, body: string): Promise<Record<string, string>> {
+// The site's own words are never printed: text from the network does not belong in a terminal.
+function refusal(status: number): string {
+  if (status === 400) return "the site refused it. Check that the repo and its commits are on GitHub for anyone to see";
+  if (status === 413) return "the shift is too large";
+  return "the site is having trouble";
+}
+
+async function post(options: PublishOptions, body: string): Promise<void> {
   const send = options.fetch ?? fetch;
   const response = await send(new URL("/api/publish", options.site ?? PUBLIC_SITE), {
     method: "POST", headers: { "content-type": "application/json" }, body, signal: AbortSignal.timeout(30_000),
   });
-  const answer = (await response.json()) as Record<string, string>;
-  if (!response.ok) throw new Error(answer.error ?? `the site answered ${response.status}`);
-  return answer;
+  if (!response.ok) throw new Error(refusal(response.status));
 }
 
 /** Puts a shift on the public site and says what happened. Trouble here must never end a shift, so it does not throw. */
@@ -60,8 +65,9 @@ export async function publishShift(shiftDir: string, options: PublishOptions = {
       return data ? { ...entry, data: rest } : entry;
     });
     const body = redact(hideHome(JSON.stringify({ report: { ...report, source: repo.url, results }, ledger }), options.home ?? homedir()));
-    const { name } = await post(options, JSON.stringify({ ...JSON.parse(body), key: keyFor(shiftDir) }));
-    return `Published at ${options.site ?? PUBLIC_SITE}/report#${name}`;
+    const key = keyFor(shiftDir);
+    await post(options, JSON.stringify({ ...JSON.parse(body), key }));
+    return `Published at ${options.site ?? PUBLIC_SITE}/report#${publicName(key, repo, Date.parse(report.startedAt))}`;
   } catch (error) {
     return `Not published: ${error instanceof Error ? error.message : String(error)}`;
   }
@@ -70,6 +76,6 @@ export async function publishShift(shiftDir: string, options: PublishOptions = {
 /** Takes a shift off the public site. */
 export async function unpublishShift(shiftDir: string, options: PublishOptions = {}): Promise<string> {
   const { source, startedAt } = buildReport(shiftDir);
-  const { removed } = await post(options, JSON.stringify({ remove: true, key: keyFor(shiftDir), source: options.source ?? source, startedAt }));
-  return `Removed ${removed}`;
+  await post(options, JSON.stringify({ remove: true, key: keyFor(shiftDir), source: options.source ?? source, startedAt }));
+  return "Removed from the public site";
 }

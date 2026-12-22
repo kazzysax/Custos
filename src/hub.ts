@@ -1,5 +1,4 @@
-import { createHash } from "node:crypto";
-import { parseRepo, slugOf, type RepoName } from "./github.ts";
+import { parseRepo, publicName, type RepoName } from "./github.ts";
 import { redact } from "./redact.ts";
 import { STATUSES, verdictFor, type CommitRow } from "./verdict.ts";
 
@@ -95,8 +94,7 @@ export function createHub({ store, isPublic, now = Date.now }: HubOptions) {
     demand(isTime(startedAt), "The start time is missing");
     const started = Date.parse(startedAt);
     demand(started >= FIRST_DAY && started <= now() + 300_000, "The start time cannot be right");
-    const id = createHash("sha256").update(`${key}|${repo.url}|${started}`).digest("hex").slice(0, 12);
-    const name = `${slugOf(repo.repo)}-${id}`;
+    const name = publicName(key, repo, started);
     // Counting down puts the newest first in the store's alphabetical order.
     return { repo, name, started, index: `index/${LAST_TIME - started}~${repo.owner}~${repo.repo}~${name}` };
   };
