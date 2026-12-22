@@ -135,6 +135,7 @@ export function createOffice(options: ServerOptions): Server {
   const session = options.session ?? githubSession;
   const start = options.start ?? ((order: Order, onCrash: (reason: string) => void) => launch(order, join(import.meta.dirname, "cli.ts"), runsDir, onCrash));
   let crash: { name: string; reason: string } | null = null;
+  const ended = new Set<string>();
   const vendorDir = options.vendorDir ?? join(import.meta.dirname, "..", "node_modules", "three", "build");
   const assets = loadAssets(options.webDir, vendorDir);
 
@@ -178,6 +179,7 @@ export function createOffice(options: ServerOptions): Server {
     const current = running();
     if (url.pathname === "/api/stop") {
       if (current) {
+        ended.add(current.name);
         stop(current.pid);
         new Ledger(within(runsDir, current.name), current.name).log("foreman", "shift", "stopped", "You ended the shift early");
       }
@@ -201,7 +203,7 @@ export function createOffice(options: ServerOptions): Server {
     }
     crash = null;
     start(order, (reason) => {
-      crash = { name: order.name, reason };
+      if (!ended.has(order.name)) crash = { name: order.name, reason };
     });
     json(response, 202, { name: order.name, repo: order.repo });
   };

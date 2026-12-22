@@ -1,3 +1,4 @@
+import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { get, request as httpRequest, type Server } from "node:http";
 import { join } from "node:path";
@@ -260,6 +261,31 @@ describe("orders", () => {
     } finally {
       quiet.closeAllConnections();
       await new Promise<void>((resolve) => quiet.close(() => resolve()));
+    }
+  });
+
+  it("does not call a shift you stopped a crash", async () => {
+    const runsDir = join(root, "stop-runs");
+    const worker = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "ignore" });
+    const gone = new Promise((resolve) => worker.once("exit", resolve));
+    const own = createOffice({ runsDir, webDir: join(root, "web"), start: ({ name }, onCrash) => {
+      writeJsonAtomic(join(runsDir, name, "plan.json"), plan(name, "2024-01-01T00:00:00.000Z"));
+      new Ledger(join(runsDir, name), name).log("foreman", "shift", "clock-in", "in", { pid: worker.pid });
+      worker.once("exit", () => onCrash("killed"));
+    } });
+    await new Promise<void>((resolve) => own.listen(0, "127.0.0.1", resolve));
+    try {
+      const address = own.address();
+      if (address === null || typeof address === "string") throw new Error("the server has no port");
+      const url = `http://127.0.0.1:${address.port}`;
+      const started = (await (await fetch(`${url}/api/shifts`, { method: "POST", headers: office, body: JSON.stringify({ repo: "a/b", commits: 1 }) })).json()) as { name: string };
+      expect(await (await fetch(`${url}/api/stop`, { method: "POST", headers: office })).json()).toEqual({ stopped: started.name });
+      await gone;
+      expect(await (await fetch(`${url}/api/shifts`)).json()).toMatchObject({ running: null, crash: null });
+    } finally {
+      worker.kill();
+      own.closeAllConnections();
+      await new Promise<void>((resolve) => own.close(() => resolve()));
     }
   });
 
