@@ -72,10 +72,29 @@ export function element(tag, className, text) {
   return node;
 }
 
+/** The rendered picture of one crew member. */
+export function portrait(id) {
+  const picture = element("img", "portrait");
+  Object.assign(picture, { src: `/crew-${id}.webp`, alt: "", width: 520, height: 640 });
+  return picture;
+}
+
 export async function load(path) {
   const response = await fetch(path);
   const body = await response.json();
   if (!response.ok) throw new Error(body.error ?? "Could not reach the office");
+  return body;
+}
+
+/** Gives the office an order. The header proves it comes from this page and not from another site. */
+export async function send(path, order) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-custos": "office" },
+    body: JSON.stringify(order),
+  });
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error ?? "The office did not answer");
   return body;
 }
 

@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { get, type Server } from "node:http";
+import { get, request as httpRequest, type Server } from "node:http";
 import { join } from "node:path";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { Ledger, writeJsonAtomic } from "../src/ledger.ts";
@@ -167,7 +167,9 @@ describe("api", () => {
     const response = await fetch(`${base}/api/shifts`);
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
-    const shifts = (await response.json()) as Array<{ name: string; source: string }>;
+    const body = (await response.json()) as { shifts: Array<{ name: string; source: string }>; running: string | null };
+    const { shifts } = body;
+    expect(body.running).toBeNull();
     expect(shifts.map((shift) => shift.name)).toEqual(["newer", "older"]);
     expect(shifts[0]?.source).toBe("/src/newer");
   });
@@ -197,8 +199,68 @@ describe("api", () => {
   });
 });
 
-describe("read-only", () => {
-  it.each(["POST", "PUT", "DELETE", "PATCH"])("answers 405 to %s", async (method) => {
+describe("orders", () => {
+  const office = { "x-custos": "office", "content-type": "application/json" };
+  const order = (headers: Record<string, string>, body: unknown = { repo: "octocat/hello", commits: 3 }): Promise<Response> =>
+    fetch(`${base}/api/shifts`, { method: "POST", headers, body: JSON.stringify(body) });
+
+  it("refuses an order that does not come from the office page", async () => {
+    expect((await order({ "content-type": "application/json" })).status).toBe(403);
+    expect((await order({ ...office, origin: "http://evil.example" })).status).toBe(403);
+    expect((await fetch(`${base}/api/stop`, { method: "POST" })).status).toBe(403);
+  });
+
+  it("refuses a request whose host is not this machine", async () => {
+    const { status } = await new Promise<{ status: number }>((resolve, reject) => {
+      const address = new URL(base);
+      const request = httpRequest({ host: address.hostname, port: address.port, method: "POST", path: "/api/shifts", headers: { ...office, host: "evil.example" } }, (response) => {
+        response.resume();
+        resolve({ status: response.statusCode ?? 0 });
+      });
+      request.on("error", reject);
+      request.end("{}");
+    });
+    expect(status).toBe(403);
+  });
+
+  it("answers 400 to an order that is not a GitHub repo", async () => {
+    const response = await order(office, { repo: "../../etc/passwd", commits: 3 });
+    expect(response.status).toBe(400);
+    expect(await response.json()).toHaveProperty("error");
+  });
+
+  it("answers 400 to a body that is not JSON", async () => {
+    const response = await fetch(`${base}/api/shifts`, { method: "POST", headers: office, body: "{nope" });
+    expect(response.status).toBe(400);
+  });
+
+  it("starts a shift and answers 202", async () => {
+    const started: string[][] = [];
+    const quiet = createOffice({ runsDir: join(root, "runs"), webDir: join(root, "web"), start: (given) => started.push([...given.args]) });
+    await new Promise<void>((resolve) => quiet.listen(0, "127.0.0.1", resolve));
+    try {
+      const address = quiet.address();
+      if (address === null || typeof address === "string") throw new Error("the server has no port");
+      const response = await fetch(`http://127.0.0.1:${address.port}/api/shifts`, { method: "POST", headers: office, body: JSON.stringify({ repo: "octocat/hello", commits: 3 }) });
+      expect(response.status).toBe(202);
+      expect(await response.json()).toMatchObject({ repo: "https://github.com/octocat/hello" });
+      expect(started).toHaveLength(1);
+      expect(started[0]).toContain("--last");
+    } finally {
+      quiet.closeAllConnections();
+      await new Promise<void>((resolve) => quiet.close(() => resolve()));
+    }
+  });
+
+  it("stopping with nothing running is a no-op", async () => {
+    const response = await fetch(`${base}/api/stop`, { method: "POST", headers: office });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ stopped: null });
+  });
+});
+
+describe("other methods", () => {
+  it.each(["PUT", "DELETE", "PATCH"])("answers 405 to %s", async (method) => {
     for (const path of ["/", "/api/shifts", "/api/report"]) {
       const response = await fetch(`${base}${path}`, { method });
       expect(response.status, `${method} ${path}`).toBe(405);

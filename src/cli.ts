@@ -12,7 +12,7 @@ import { runShift } from "./shift.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RUNS = join(ROOT, "runs");
-const USAGE = `custos shift  --repo <url or path> --name <shift> [--hours 6] [--interval 15] [--replay] [--cut <sha>]
+const USAGE = `custos shift  --repo <url or path> --name <shift> [--last 8 | --hours 6] [--interval 15] [--replay] [--cut <sha>]
 custos report --name <shift>
 custos serve  [--name <shift>] [--port 4280]
 
@@ -37,6 +37,7 @@ const { positionals, values } = parseArgs({
     name: { type: "string" },
     hours: { type: "string", default: "6" },
     interval: { type: "string", default: "15" },
+    last: { type: "string" },
     reruns: { type: "string", default: "3" },
     replay: { type: "boolean", default: false },
     cut: { type: "string", multiple: true, default: [] },
@@ -58,6 +59,7 @@ if (command === "shift" && values.repo) {
       name,
       source: values.repo,
       hours: positive(values.hours, "hours"),
+      ...(values.last ? { last: Math.ceil(positive(values.last, "last")) } : {}),
       intervalMinutes: positive(values.interval, "interval"),
       replay: values.replay,
       cuts: values.cut,

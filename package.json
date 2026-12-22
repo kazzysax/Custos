@@ -14,7 +14,8 @@
     "coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@future-agi/omega-core": "^1.9.0"
+    "@future-agi/omega-core": "^1.9.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

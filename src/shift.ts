@@ -16,6 +16,8 @@ export interface ShiftOptions {
   readonly source: string;
   readonly hours: number;
   readonly intervalMinutes: number;
+  /** Check only this many recent commits, then clock out. */
+  readonly last?: number;
   readonly replay: boolean;
   readonly cuts: readonly string[];
   readonly reruns: number;
@@ -39,10 +41,20 @@ export interface ShiftDeps {
   readonly now: () => number;
 }
 
+async function recentWindow(repo: Repo, head: string, count: number): Promise<Window[]> {
+  const all = await repo.commits(undefined, head);
+  const base = all.at(-count - 1) ?? all[0];
+  if (!base || base.sha === head) return [];
+  const reviewed = Math.min(count, all.length - 1);
+  return [{ id: `last-${reviewed}-${head.slice(0, 7)}`, base: base.sha, head, label: `the last ${reviewed} commits`, mode: "live" }];
+}
+
 export async function planShift(options: ShiftOptions, repo: Repo, now: number): Promise<Plan> {
   await repo.fetch();
   const head = await repo.remoteHead();
-  const windows = options.replay ? replayWindows(await repo.commits(undefined, head), options.cuts) : [];
+  let windows: Window[] = [];
+  if (options.last) windows = await recentWindow(repo, head, options.last);
+  else if (options.replay) windows = replayWindows(await repo.commits(undefined, head), options.cuts);
   return {
     ...options,
     startedAt: new Date(now).toISOString(),
@@ -50,6 +62,11 @@ export async function planShift(options: ShiftOptions, repo: Repo, now: number):
     head,
     windows,
   };
+}
+
+function greeting(plan: Plan): string {
+  if (plan.last) return `Clocked in to check ${plan.windows[0]?.label ?? "a repo with nothing to compare yet"}`;
+  return `Clocked in for ${plan.hours} hours, ${plan.windows.length} windows queued`;
 }
 
 /**
@@ -67,15 +84,15 @@ export async function runShift(options: ShiftOptions, deps: ShiftDeps): Promise<
   const ledger = new Ledger(shiftDir, plan.name);
   ledger.log(
     "foreman", "shift", existing ? "clock-in-again" : "clock-in",
-    existing ? "The process restarted. Picking the shift back up" : `Clocked in for ${plan.hours} hours, ${plan.windows.length} windows queued`,
+    existing ? "The process restarted. Picking the shift back up" : greeting(plan),
     { pid: process.pid, endsAt: plan.endsAt },
   );
   const context: PassContext = {
     repo, ledger, shiftDir, crew: deps.crew, patcher: deps.patcher,
     reruns: plan.reruns, verifyRuns: plan.verifyRuns, maxAttempts: plan.maxAttempts,
   };
-  const end = Date.parse(plan.endsAt);
-  const interval = plan.intervalMinutes * 60_000;
+  const end = plan.last ? Number.POSITIVE_INFINITY : Date.parse(plan.endsAt);
+  const interval = plan.last ? 0 : plan.intervalMinutes * 60_000;
   const refresh = (): void => saveReport(shiftDir, buildReport(shiftDir));
 
   const attempt = async (window: Window): Promise<void> => {
@@ -103,7 +120,7 @@ export async function runShift(options: ShiftOptions, deps: ShiftDeps): Promise<
     if (now() >= end) break;
     await attempt(window);
   }
-  while (now() < end) {
+  while (!plan.last && now() < end) {
     const started = now();
     const fresh = await patrol(plan, context);
     if (fresh) await attempt(fresh);

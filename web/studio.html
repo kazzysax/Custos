@@ -6,40 +6,59 @@
   <title>Studio · Custos</title>
   <link rel="icon" href="/mark.svg">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="preload" as="image" href="/room.webp">
+  <link rel="modulepreload" href="/vendor/three.module.js">
+  <link rel="modulepreload" href="/vendor/three.core.js">
   <script type="module" src="/studio.js"></script>
 </head>
 <body class="studio">
   <aside class="side">
-    <a class="brand" href="/"><img src="/mark.svg" alt="" width="28" height="28">Custos</a>
-    <a class="on" href="/studio" aria-current="page">Studio</a>
-    <a href="/report">Report</a>
-    <button type="button" id="open-repos">Repos</button>
-    <div id="account" class="account"></div>
+    <a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30">Custos</a>
+    <nav>
+      <a class="on" href="/studio" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z"/></svg>Studio</a>
+      <a href="/report" id="report-link"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6ZM14 3v4h4M9 12h6M9 16h6"/></svg>Report</a>
+    </nav>
+    <h2>Shifts</h2>
+    <ul id="shifts"></ul>
+    <p id="account"></p>
   </aside>
+
   <main class="floor">
     <header>
       <div><h1>The night shift</h1><p id="status">Opening the office…</p></div>
       <span id="lamp" class="lamp">Off</span>
     </header>
-    <div id="room" class="room"></div>
+    <div class="view">
+      <div id="stage" class="stage"><img src="/room.webp" alt="The Custos office: a planning board, a commit shelf, a test bench, an evidence board and four desks"><p id="bubble" class="bubble" hidden></p></div>
+      <section id="card" class="card" hidden></section>
+    </div>
+    <form id="order" class="order" autocomplete="off">
+      <ul id="matches" hidden></ul>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v12M7 8a5 5 0 0 0 5 5h2a3 3 0 0 0 3-3V8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="6" r="2"/></svg>
+      <input id="repo" type="text" placeholder="Which repo should the crew check?" spellcheck="false" aria-label="GitHub repo">
+      <select id="scope" aria-label="What to check">
+        <option value="3">Last 3 commits</option>
+        <option value="8" selected>Last 8 commits</option>
+        <option value="15">Last 15 commits</option>
+        <option value="night">Watch for 6 hours</option>
+      </select>
+      <button id="go" type="submit" aria-label="Start the shift"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      <p id="order-note" role="status"></p>
+    </form>
     <div class="scrub">
-      <button type="button" id="play" aria-label="Replay the night">Replay</button>
+      <button type="button" id="play">Replay</button>
       <input type="range" id="time" min="0" max="0" value="0" aria-label="Moment in the shift">
       <output id="moment"></output>
     </div>
     <ul id="strip" class="strip"></ul>
   </main>
+
   <aside class="board">
     <h2>Tickets</h2>
     <div id="tickets"></div>
     <h2>Log</h2>
     <ol id="log"></ol>
   </aside>
-  <dialog id="repos">
-    <form method="dialog"><h2>Choose a repo for tonight</h2><button aria-label="Close">Close</button></form>
-    <input id="repo" type="text" placeholder="Paste a repo URL or search yours" autocomplete="off" spellcheck="false" aria-label="Repo">
-    <ul id="repo-list"></ul>
-    <div id="start" hidden><p>Run this in the Custos folder to start the shift:</p><code id="command"></code><button type="button" id="copy">Copy</button></div>
-  </dialog>
 </body>
 </html>

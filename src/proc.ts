@@ -38,7 +38,7 @@ export function locate(program: string, path: string = process.env.PATH ?? ""): 
   throw new Error(`${program} was not found on PATH`);
 }
 
-function killTree(pid: number): void {
+export function killTree(pid: number): void {
   if (process.platform === "win32") {
     const taskkill = join(process.env.SystemRoot ?? String.raw`C:\Windows`, "System32", "taskkill.exe");
     spawnSync(taskkill, ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });

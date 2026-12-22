@@ -1,4 +1,4 @@
-import { blob, clock, element, load } from "./crew.js";
+import { clock, element, load, portrait } from "./crew.js";
 
 const ORDER = ["broken", "fix ready", "still failing", "flaky", "healed", "safe"];
 
@@ -71,13 +71,16 @@ function facts(report) {
 
 const main = document.querySelector("#report");
 try {
-  const report = await load("/api/report");
+  // The studio links here with the shift's name; it is matched against the list, not used as is.
+  const { shifts } = await load("/api/shifts");
+  const wanted = shifts.findIndex((shift) => `#${encodeURIComponent(shift.name)}` === location.hash);
+  const report = await load(wanted > 0 ? `/api/report?shift=${encodeURIComponent(shifts[wanted].name)}` : "/api/report");
   const top = element("header");
   const text = element("div");
   const date = new Date(report.lastEventAt).toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
   text.append(element("p", "date", `${date}, ${report.source.split(/[\\/]/).at(-1)}`), element("h1", "", report.verdict));
   if (report.summary) text.append(element("p", "summary", report.summary));
-  top.append(text, blob("scribe"));
+  top.append(text, portrait("scribe"));
   const fixes = report.results.flatMap((result) => result.fixes.map((fix) =>
     fixView(fix, result.findings.find((finding) => finding.id === fix.findingId))));
   main.replaceChildren(top, facts(report), ...fixes, element("h2", "", "Every commit"), commitTable(report.commits));
