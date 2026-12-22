@@ -15,6 +15,7 @@ const TYPES: Record<string, string> = {
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".webp": "image/webp",
+  ".woff2": "font/woff2",
 };
 const PAGES: Record<string, string> = { "/": "index.html", "/studio": "studio.html", "/report": "report.html" };
 const VENDOR = ["three.module.js", "three.core.js"];
@@ -70,7 +71,7 @@ function loadAssets(webDir: string, vendorDir: string): Map<string, Asset> {
     const type = TYPES[extname(path)];
     if (!type || !existsSync(path)) return;
     const plain = readFileSync(path);
-    assets.set(url, { type, plain, ...(type.startsWith("image/webp") ? {} : { zipped: gzipSync(plain) }) });
+    assets.set(url, { type, plain, ...(/^(?:image\/webp|font)/.test(type) ? {} : { zipped: gzipSync(plain) }) });
   };
   for (const name of readdirSync(webDir)) add(`/${name}`, join(webDir, name));
   for (const name of VENDOR) add(`/vendor/${name}`, join(vendorDir, name));

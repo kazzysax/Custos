@@ -4,61 +4,104 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Custos: ship by day, Custos works the night</title>
-  <meta name="description" content="A crew of agents that reviews the day's commits overnight, fixes what broke and leaves a morning report.">
+  <meta name="description" content="A crew of seven agents that checks the day's commits overnight, fixes what broke and leaves a morning report.">
   <link rel="icon" href="/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/gabarito.woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/landing.js"></script>
 </head>
 <body class="landing">
   <header class="hero">
-    <div id="scene" class="scene" aria-label="The crew, standing in a valley of wildflowers"></div>
-    <nav>
-      <a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30">Custos</a>
-      <a href="/report">Morning report</a>
+    <nav class="top wrap" aria-label="Main">
+      <a class="brand" href="/"><img src="/mark.svg" alt="" width="34" height="34">Custos</a>
+      <div class="links"><a href="#crew">The crew</a><a href="#night">A real night</a><a href="#work">Recent work</a><a href="/report">Morning report</a></div>
+      <a class="button small" href="/studio">Open the studio</a>
     </nav>
-    <div class="pitch">
-      <h1>Ship by day. Custos works the night.</h1>
+    <div class="pitch wrap">
+      <h1>Ship by day.<br>Custos works the night.</h1>
       <p>Seven agents check every commit you made today, fix what broke, and leave a report on your desk by morning.</p>
-      <a class="button" href="/studio">
-        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        Continue with GitHub
-      </a>
+      <div class="actions"><a class="button" href="/studio">Open the studio</a><a class="button quiet" href="/report#probe">Read a real report</a></div>
     </div>
+    <div class="meadow"><div id="scene" class="scene"><img src="/meadow.webp" alt="Seven small clay characters standing neck-deep in a meadow of blue flowers, with rolling hills behind them" width="2240" height="1260"></div></div>
   </header>
 
   <main>
-    <section class="story">
-      <h2>A commit can pass every test and still break your build</h2>
-      <p>This one did. On 22 September, commit <code>4f40b0c</code> in Cerebra passed all 34 tests, then failed on deploy. We replayed that day as if the shift had started right after it.</p>
-      <ol class="shift">
-        <li><b>QA</b><span>Tests pass, but the type-check fails.</span></li>
-        <li><b>Detective</b><span>The baseline was clean, so <code>4f40b0c</code> did it.</span></li>
-        <li><b>Engineer</b><span>Writes the work order. Tirion changes one file.</span></li>
-        <li><b>Reviewer</b><span>Reruns everything five times, reads the diff, approves.</span></li>
-        <li><b>You</b><span>Merge the branch, or don't. Custos can't push.</span></li>
-      </ol>
-    </section>
-
-    <section class="plug">
-      <div>
-        <h2>Pull the plug. It picks up at the same step.</h2>
-        <p>Omega checkpoints the shift after every step. Kill the process, start it again, and finished work stays finished.</p>
+    <section id="crew" class="crew wrap">
+      <div class="lead">
+        <h2>Seven agents, one handoff at a time</h2>
+        <p>Work moves down the line. Nobody marks their own homework: QA tests what Scout reads, and Reviewer can send Engineer's patch back.</p>
       </div>
-      <pre aria-label="Log from a real restart drill"><span class="dim">qa</span>        Checking baseline c912840
-<span class="cut">process killed</span>
-<span class="dim">foreman</span>   The process restarted. Picking the shift back up
-<span class="dim">foreman</span>   Power is back. 1 steps already done,
-          resuming at qa_baseline
-<span class="dim">qa</span>        baseline c912840: clean, 16 tests passed</pre>
+      <div class="relay">
+        <ol id="relay"></ol>
+        <article id="member" class="member" aria-live="polite"></article>
+      </div>
     </section>
 
-    <section id="proof" class="proof" hidden>
-      <span>Latest report</span>
-      <h2>The morning report</h2>
-      <p></p>
-      <a class="button light" href="/report">Read the morning report</a>
+    <section id="night" class="night">
+      <div class="wrap">
+        <div class="lead">
+          <h2>35 tests passed. The build was still broken.</h2>
+          <p>Commit <code>4f40b0c</code> in Cerebra is real. We replayed the day it was pushed. The crew found the break and had a verified fix waiting 64 seconds later.</p>
+        </div>
+        <div class="case">
+          <ol class="steps">
+            <li><time>22:55:24</time><div><b>QA</b><p>All 35 tests pass, but the type-check fails.</p></div></li>
+            <li><time>22:55:24</time><div><b>Detective</b><p>The commit before it was clean, so <code>4f40b0c</code> did it.</p></div></li>
+            <li><time>22:55:28</time><div><b>Engineer</b><p>Writes the work order and hands it to Tirion.</p></div></li>
+            <li><time>22:55:53</time><div><b>Tirion</b><p>Changes one file on its own branch.</p></div></li>
+            <li><time>22:56:28</time><div><b>Reviewer</b><p>Retests the patch five times and approves it.</p></div></li>
+          </ol>
+          <figure class="patch">
+            <figcaption><span>src/security/anonymous-rate-limit.ts</span><b>Verified</b></figcaption>
+<pre><span> export function createAnonymousRateLimit(options: {</span><span class="remove">-  windowMs?: number;</span><span class="remove">-  maxRequests?: number;</span><span class="remove">-  now?: () =&gt; number;</span><span class="remove">-} = {}) {</span><span class="add">+  windowMs?: number | undefined;</span><span class="add">+  maxRequests?: number | undefined;</span><span class="add">+  now?: (() =&gt; number) | undefined;</span><span class="add">+} | undefined = {}) {</span></pre>
+            <p>Waiting on <code>custos/fix-4f40b0c-t1</code>. You decide whether it gets merged.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="office wrap">
+      <div class="lead">
+        <h2>Watch them work, or replay the night</h2>
+        <p>The studio shows who is busy, what they found and which tickets are open. Drag the timeline to any moment of a shift.</p>
+        <a class="button" href="/studio">Open the studio</a>
+      </div>
+      <a class="window" href="/studio" aria-label="Open the studio"><img src="/studio-view.webp" alt="The Custos studio: the crew at work in their office, with tickets and a live log" width="1440" height="900" loading="lazy"></a>
+    </section>
+
+    <section id="restart" class="restart wrap">
+      <pre aria-label="Log from a real restart drill"><span><i>22:59:03</i>QA        Checking baseline c912840</span><span class="cut">Process killed</span><span><i>22:59:11</i>Foreman   The process restarted. Picking the shift back up</span><span><i>22:59:12</i>Foreman   Power is back. 1 steps already done, resuming at qa_baseline</span></pre>
+      <div class="lead">
+        <h2>Pull the plug. It picks up at the same step.</h2>
+        <p>Every step is saved as it finishes. In this drill we killed the process mid-check, started it again, and nothing that was done had to be redone.</p>
+      </div>
+    </section>
+
+    <section id="work" class="work" hidden>
+      <div class="wrap">
+        <div class="lead">
+          <h2>Recent work</h2>
+          <p>Every shift here really ran. Open one to read its full report, including any patch.</p>
+        </div>
+        <ol id="jobs"></ol>
+      </div>
+    </section>
+
+    <section class="tools wrap">
+      <h2>What it runs on</h2>
+      <dl>
+        <div><dt>Omega</dt><dd>Runs the agents and saves a checkpoint after every step.</dd></div>
+        <div><dt>Tirion</dt><dd>Writes every repair, and wrote the first version of Custos's own tests.</dd></div>
+        <div><dt>SonarQube Cloud</dt><dd>Checks Custos's own code on every push.</dd></div>
+      </dl>
     </section>
   </main>
-  <footer>Agents run on Omega. Repairs are written by Tirion. Custos's own code is checked by SonarQube Cloud.</footer>
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/mark.svg" alt="" width="32" height="32">Custos</a>
+      <p>Ship by day. Custos works the night.</p>
+      <nav aria-label="Footer"><a href="/studio">Studio</a><a href="/report">Morning report</a><a href="https://github.com/kazzysax/Custos">GitHub</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

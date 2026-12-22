@@ -9,6 +9,7 @@ let entries = [];
 let shifts = [];
 let shown;
 let running;
+let hosted = false;
 let following = true;
 let playing;
 let office;
@@ -201,6 +202,7 @@ async function refresh() {
     const list = await load("/api/shifts");
     shifts = list.shifts;
     running = list.running ?? undefined;
+    hosted = Boolean(list.hosted);
     shown ??= running ?? shifts[0]?.name;
     renderShifts();
     renderOrder();
@@ -323,6 +325,13 @@ $("#repo").addEventListener("focus", renderMatches);
 $("#repo").addEventListener("blur", () => {
   $("#matches").hidden = true;
 });
-await Promise.all([openOffice(), refresh(), signIn()]);
+await Promise.all([openOffice(), refresh()]);
 if (entries.length > 0) render(current());
-setInterval(refresh, 2_500);
+if (hosted) {
+  // A hosted copy only shows saved shifts: the crew works on the owner's machine.
+  $("#order").hidden = true;
+  $("#account").textContent = "View only. These are saved shifts from a real crew";
+} else {
+  setInterval(refresh, 2_500);
+  await signIn();
+}
