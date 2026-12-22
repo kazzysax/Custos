@@ -387,8 +387,8 @@ export class Office {
 
   frame() {
     const now = performance.now();
-    const dt = Math.min(0.05, (now - (this.then ?? now)) / 1000);
-    this.then = now;
+    const dt = Math.min(0.05, (now - (this.lastFrame ?? now)) / 1000);
+    this.lastFrame = now;
     this.time += dt;
     if (document.hidden) return;
     if (!this.calm && this.time > this.nextStroll) {

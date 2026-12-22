@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { runningPid } from "./launch.ts";
 import { readJson, readLedger, redact, writeJsonAtomic } from "./ledger.ts";
 import { loadResult, type PassResult } from "./pass.ts";
 import type { Plan } from "./shift.ts";
@@ -28,6 +29,8 @@ export interface Report {
   readonly startedAt: string;
   readonly lastEventAt: string;
   readonly finished: boolean;
+  /** The process is alive right now. Neither finished nor running means it was cut off. */
+  readonly running: boolean;
   readonly resumes: number;
   readonly longestGapMinutes: number;
   readonly replayed: boolean;
@@ -129,6 +132,7 @@ export function buildReport(shiftDir: string): Report {
     startedAt: plan.startedAt,
     lastEventAt,
     finished: entries.some((entry) => entry.event === "clock-out"),
+    running: runningPid(shiftDir) !== undefined,
     resumes,
     longestGapMinutes: longestGap(entries),
     replayed: plan.replay,
@@ -139,12 +143,17 @@ function cell(text: string): string {
   return text.replaceAll("|", String.raw`\|`).replaceAll("\n", " ");
 }
 
+function endingOf(report: Report): string {
+  if (report.finished) return "";
+  return report.running ? " (still running)" : " (stopped early)";
+}
+
 export function toMarkdown(report: Report): string {
   const lines = [
     `# Morning report: ${report.shift}`, "", `**${report.verdict}**`, "",
     ...(report.summary ? [report.summary, ""] : []),
     `- Repo: ${report.source}`,
-    `- Shift: ${report.startedAt} to ${report.lastEventAt}${report.finished ? "" : " (still running)"}`,
+    `- Shift: ${report.startedAt} to ${report.lastEventAt}${endingOf(report)}`,
     `- Passes filed: ${report.results.length}, failed: ${report.failedPasses.length}`,
     `- Process restarts: ${report.resumes}, longest quiet gap in the log: ${report.longestGapMinutes} min`,
     ...(report.replayed ? ["- The commits are real history, replayed day by day as if each day had just ended."] : []),

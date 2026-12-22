@@ -31,7 +31,7 @@
 .stage > img, .stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage > canvas { animation: arrive .7s both; }
 .stage.pointing { cursor: pointer; }
-.name { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 7px; padding: 4px 10px; border: 0; border-radius: 9px; background: #ffffffee; box-shadow: 0 2px 8px #3b36641f; font-size: 13px; font-weight: 600; line-height: 1.4; white-space: nowrap; will-change: transform; }
+.name { position: absolute; z-index: 1; top: 0; left: 0; display: flex; align-items: center; gap: 7px; padding: 4px 10px; border: 0; border-radius: 9px; background: #ffffffee; box-shadow: 0 2px 8px #3b36641f; font-size: 13px; font-weight: 600; line-height: 1.4; white-space: nowrap; will-change: transform; }
 .name i { width: 8px; height: 8px; border-radius: 50%; background: var(--color); }
 .name.busy, .name.near { background: var(--ink); color: #fff; z-index: 2; }
 .bubble { position: absolute; z-index: 5; top: 0; left: 0; width: max-content; max-width: 270px; padding: 10px 14px; border-radius: 14px; background: #fff; box-shadow: 0 6px 22px #3b366430; font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; pointer-events: none; overflow-wrap: anywhere; }

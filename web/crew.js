@@ -79,8 +79,9 @@ export function portrait(id) {
   return picture;
 }
 
-export async function load(path) {
-  const response = await fetch(path);
+/** Reads from the office. The shift goes in a header, so its name never becomes part of the address. */
+export async function load(path, shift) {
+  const response = await fetch(path, shift ? { headers: { "x-shift": shift } } : {});
   const body = await response.json();
   if (!response.ok) throw new Error(body.error ?? "Could not reach the office");
   return body;

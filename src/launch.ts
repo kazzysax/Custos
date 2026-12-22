@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
-import { closeSync, mkdirSync, openSync } from "node:fs";
+import { closeSync, mkdirSync, openSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { readLedger, within } from "./ledger.ts";
+import { readLedger, redact, within } from "./ledger.ts";
 import { killTree } from "./proc.ts";
 
 const GITHUB = /^(?:https:\/\/github\.com\/)?([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([A-Za-z0-9._-]{1,100}?)(?:\.git)?\/?$/;
@@ -47,13 +47,25 @@ export function runningPid(shiftDir: string): number | undefined {
   }
 }
 
+/** The error a crashed shift printed, without the stack trace. */
+export function crashReason(output: string): string {
+  const line = /^\w*Error: (.+)$/m.exec(output)?.[1]?.trim();
+  return line ? redact(line).slice(0, 200) : "The shift stopped before it could start";
+}
+
 /** Starts a shift as its own process, so closing the office does not end the work. */
-export function launch(order: Order, cli: string, runsDir: string): void {
+export function launch(order: Order, cli: string, runsDir: string, onCrash: (reason: string) => void): void {
   const dir = within(runsDir, order.name);
   mkdirSync(dir, { recursive: true });
-  const log = openSync(join(dir, "console.log"), "a");
+  const output = join(dir, "console.log");
+  const log = openSync(output, "a");
   try {
-    spawn(process.execPath, [cli, ...order.args], { detached: true, windowsHide: true, stdio: ["ignore", log, log] }).unref();
+    const child = spawn(process.execPath, [cli, ...order.args], { detached: true, windowsHide: true, stdio: ["ignore", log, log] });
+    child.on("error", (error) => onCrash(error.message));
+    child.on("exit", (code) => {
+      if (code) onCrash(crashReason(readFileSync(output, "utf8")));
+    });
+    child.unref();
   } finally {
     closeSync(log);
   }

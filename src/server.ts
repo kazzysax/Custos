@@ -126,14 +126,15 @@ export interface ServerOptions {
   /** The shift to show. The newest one when absent. */
   readonly shift?: string;
   readonly session?: () => Promise<GitHubSession | undefined>;
-  readonly start?: (order: Order) => void;
+  readonly start?: (order: Order, onCrash: (reason: string) => void) => void;
 }
 
 /** The office: shows any shift from its ledger, and can start or stop one. */
 export function createOffice(options: ServerOptions): Server {
   const { runsDir } = options;
   const session = options.session ?? githubSession;
-  const start = options.start ?? ((order: Order) => launch(order, join(import.meta.dirname, "cli.ts"), runsDir));
+  const start = options.start ?? ((order: Order, onCrash: (reason: string) => void) => launch(order, join(import.meta.dirname, "cli.ts"), runsDir, onCrash));
+  let crash: { name: string; reason: string } | null = null;
   const vendorDir = options.vendorDir ?? join(import.meta.dirname, "..", "node_modules", "three", "build");
   const assets = loadAssets(options.webDir, vendorDir);
 
@@ -145,7 +146,7 @@ export function createOffice(options: ServerOptions): Server {
     return undefined;
   };
 
-  const read = async (url: URL, response: ServerResponse): Promise<void> => {
+  const read = async (request: IncomingMessage, url: URL, response: ServerResponse): Promise<void> => {
     if (url.pathname === "/api/session") {
       const found = await session();
       json(response, found ? 200 : 401, found ?? { error: "Run `gh auth login` to list your repos" });
@@ -153,11 +154,11 @@ export function createOffice(options: ServerOptions): Server {
     }
     const all = shifts(runsDir);
     if (url.pathname === "/api/shifts") {
-      json(response, 200, { shifts: all, running: running()?.name ?? null });
+      json(response, 200, { shifts: all, running: running()?.name ?? null, crash });
       return;
     }
     // The request only selects from shifts found on disk. Its text never becomes part of a path.
-    const wanted = url.searchParams.get("shift") ?? options.shift;
+    const wanted = url.searchParams.get("shift") ?? request.headers["x-shift"] ?? options.shift;
     const chosen = wanted === undefined ? all[0] : all.find((shift) => shift.name === wanted);
     if (!chosen) {
       json(response, 404, { error: "No shift has run yet" });
@@ -198,7 +199,10 @@ export function createOffice(options: ServerOptions): Server {
       json(response, 400, { error: error instanceof SyntaxError || !(error instanceof Error) ? "That request made no sense" : error.message });
       return;
     }
-    start(order);
+    crash = null;
+    start(order, (reason) => {
+      crash = { name: order.name, reason };
+    });
     json(response, 202, { name: order.name, repo: order.repo });
   };
 
@@ -208,7 +212,7 @@ export function createOffice(options: ServerOptions): Server {
       console.error(error);
       if (!response.headersSent) json(response, 500, { error: "Something went wrong reading the shift" });
     };
-    if (request.method === "GET" && url.pathname.startsWith("/api/")) read(url, response).catch(fail);
+    if (request.method === "GET" && url.pathname.startsWith("/api/")) read(request, url, response).catch(fail);
     else if (request.method === "GET") sendAsset(request, response, assets.get(url.pathname));
     else if (request.method === "POST") act(request, url, response).catch(fail);
     else json(response, 405, { error: "Not allowed" });

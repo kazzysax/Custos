@@ -181,6 +181,12 @@ describe("api", () => {
     expect(older).toMatchObject({ shift: "older", source: "/src/older" });
   });
 
+  it("takes the shift from a header, as the pages send it", async () => {
+    const pick = (shift: string): Promise<Response> => fetch(`${base}/api/report`, { headers: { "x-shift": shift } });
+    expect(await (await pick("older")).json()).toMatchObject({ shift: "older" });
+    expect((await pick("../older")).status).toBe(404);
+  });
+
   it("serves the ledger of a shift", async () => {
     const entries = (await (await fetch(`${base}/api/ledger?shift=older`)).json()) as Array<{ message: string }>;
     expect(entries.map((entry) => entry.message)).toEqual(["clocked in older"]);
@@ -236,7 +242,10 @@ describe("orders", () => {
 
   it("starts a shift and answers 202", async () => {
     const started: string[][] = [];
-    const quiet = createOffice({ runsDir: join(root, "runs"), webDir: join(root, "web"), start: (given) => started.push([...given.args]) });
+    const quiet = createOffice({ runsDir: join(root, "runs"), webDir: join(root, "web"), start: (given, onCrash) => {
+      started.push([...given.args]);
+      onCrash("no such repo");
+    } });
     await new Promise<void>((resolve) => quiet.listen(0, "127.0.0.1", resolve));
     try {
       const address = quiet.address();
@@ -246,6 +255,8 @@ describe("orders", () => {
       expect(await response.json()).toMatchObject({ repo: "https://github.com/octocat/hello" });
       expect(started).toHaveLength(1);
       expect(started[0]).toContain("--last");
+      const list = (await (await fetch(`http://127.0.0.1:${address.port}/api/shifts`)).json()) as { crash: { reason: string } };
+      expect(list.crash.reason).toBe("no such repo");
     } finally {
       quiet.closeAllConnections();
       await new Promise<void>((resolve) => quiet.close(() => resolve()));

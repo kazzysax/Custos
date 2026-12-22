@@ -1,5 +1,10 @@
-import { describe, expect, it } from "vitest";
-import { planOrder } from "../src/launch.ts";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { crashReason, launch, planOrder, runningPid } from "../src/launch.ts";
+import { Ledger, writeJsonAtomic } from "../src/ledger.ts";
+import { buildReport, toMarkdown } from "../src/report.ts";
+import { removeDir, tempDir } from "./fixture.ts";
 
 const NOW = new Date("2026-12-22T10:00:00Z");
 
@@ -35,5 +40,47 @@ describe("planOrder", () => {
     [null],
   ])("rejects %j", (input) => {
     expect(() => planOrder(input, NOW)).toThrow();
+  });
+});
+
+describe("a shift's process", () => {
+  let dir = "";
+  beforeEach(() => {
+    dir = tempDir("custos-launch-");
+    writeJsonAtomic(join(dir, "plan.json"), { name: "s", source: "a/b", replay: false, startedAt: NOW.toISOString() });
+    new Ledger(dir, "s").log("foreman", "shift", "clock-in", "Clocked in", { pid: process.pid });
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    removeDir(dir);
+  });
+
+  it("is running while its process is alive", () => {
+    expect(runningPid(dir)).toBe(process.pid);
+    expect(toMarkdown(buildReport(dir))).toContain("(still running)");
+  });
+
+  it("is reported as stopped early when its process died without clocking out", () => {
+    vi.spyOn(process, "kill").mockImplementation(() => {
+      throw new Error("ESRCH");
+    });
+    expect(buildReport(dir)).toMatchObject({ finished: false, running: false });
+    expect(toMarkdown(buildReport(dir))).toContain("(stopped early)");
+  });
+
+  it("tells why a launched shift crashed", async () => {
+    const cli = join(dir, "crash.mjs");
+    writeFileSync(cli, 'throw new Error("no such repo");');
+    const order = planOrder({ repo: "a/b", commits: 1 }, NOW);
+    expect(await new Promise((resolve) => launch(order, cli, dir, resolve))).toBe("no such repo");
+  });
+
+  it("has a plain answer when the crash left no error", () => {
+    expect(crashReason("")).toBe("The shift stopped before it could start");
+  });
+
+  it.each(["clock-out", "stopped"])("is over after %s", (event) => {
+    new Ledger(dir, "s").log("foreman", "shift", event, "Over");
+    expect(runningPid(dir)).toBeUndefined();
   });
 });

@@ -51,13 +51,18 @@ function commitTable(rows) {
   return table;
 }
 
+function dutyLine(report, length) {
+  if (report.finished) return length;
+  return `${length}, ${report.running ? "still running" : "stopped early"}`;
+}
+
 function facts(report) {
   const minutes = Math.round((Date.parse(report.lastEventAt) - Date.parse(report.startedAt)) / 60_000);
   const length = minutes >= 60 ? `${Math.floor(minutes / 60)}h ${minutes % 60}m` : `${minutes}m`;
   const list = element("dl");
   for (const [term, value] of [
     ["Shift", `${clock(report.startedAt)} to ${clock(report.lastEventAt)}`],
-    ["On duty", report.finished ? length : `${length}, still running`],
+    ["On duty", dutyLine(report, length)],
     ["Passes filed", report.results.length],
     ["Passes failed", report.failedPasses.length],
     ["Restarts", report.resumes],
@@ -74,7 +79,7 @@ try {
   // The studio links here with the shift's name; it is matched against the list, not used as is.
   const { shifts } = await load("/api/shifts");
   const wanted = shifts.findIndex((shift) => `#${encodeURIComponent(shift.name)}` === location.hash);
-  const report = await load(wanted > 0 ? `/api/report?shift=${encodeURIComponent(shifts[wanted].name)}` : "/api/report");
+  const report = await load("/api/report", shifts[wanted]?.name);
   const top = element("header");
   const text = element("div");
   const date = new Date(report.lastEventAt).toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });

@@ -116,7 +116,7 @@ function render(index) {
     const own = seen.findLast((entry) => entry.agent === id);
     const item = $(`[data-strip="${id}"]`);
     item.classList.toggle("busy", id === active);
-    let state = own ? `Idle since ${clock(own.ts)}` : "Ready";
+    let state = own ? `Done ${clock(own.ts)}` : "Ready";
     if (id === active) state = "Working";
     item.querySelector("small").textContent = state;
   }
@@ -208,12 +208,17 @@ async function refresh() {
       $("#status").textContent = "Pick a repo below and the crew will get to work";
       return;
     }
+    if (list.crash?.name === shown) {
+      $("#status").textContent = "The shift could not go on";
+      note(list.crash.reason);
+    }
     if (!shifts.some((shift) => shift.name === shown)) {
+      if (list.crash?.name === shown) return;
       $("#status").textContent = "The crew is fetching the repo…";
       return;
     }
     const wanted = shown;
-    const next = await load(`/api/ledger?shift=${encodeURIComponent(wanted)}`);
+    const next = await load("/api/ledger", wanted);
     if (wanted !== shown) return;
     entries = next;
     $("#time").max = String(Math.max(0, entries.length - 1));
