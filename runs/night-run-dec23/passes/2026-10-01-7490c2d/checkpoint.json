@@ -1,0 +1,82 @@
+{
+  "id": "workflow_checkpoint_05654e44-8f8c-4065-8044-e94be3307c2e",
+  "phase": "after_superstep",
+  "superstep": 1,
+  "createdAt": "2026-12-23T17:32:20.442Z",
+  "completedNodeIds": [
+    "input",
+    "scout"
+  ],
+  "scheduledNodeIds": [
+    "input",
+    "scout"
+  ],
+  "matchedEdgeIds": [
+    "input-scout",
+    "scout-qa-baseline"
+  ],
+  "nextNodeIds": [
+    "qa_baseline"
+  ],
+  "state": {
+    "input": "2026-10-01-7490c2d",
+    "nodes": {
+      "input": "2026-10-01-7490c2d",
+      "scout": {
+        "id": "tool_call_20ef71d9-45b8-40e5-922c-60823876a2ee",
+        "name": "scout",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 3466
+        }
+      }
+    },
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-23T17:32:16.952Z",
+        "endedAt": "2026-12-23T17:32:16.955Z",
+        "input": "2026-10-01-7490c2d",
+        "output": "2026-10-01-7490c2d"
+      },
+      {
+        "nodeId": "scout",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 1,
+        "startedAt": "2026-12-23T17:32:16.972Z",
+        "endedAt": "2026-12-23T17:32:20.441Z",
+        "input": "2026-10-01-7490c2d",
+        "output": {
+          "id": "tool_call_20ef71d9-45b8-40e5-922c-60823876a2ee",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 3466
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_20ef71d9-45b8-40e5-922c-60823876a2ee",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 3466
+          }
+        }
+      }
+    ]
+  },
+  "graphFingerprint": "19d97c8b3a50f0805ab507760a33e993d9214d77bb13ebfd3763538d418944e1"
+}

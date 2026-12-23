@@ -1,0 +1,84 @@
+13:28:43 foreman   Clocked in for 6 hours, 10 windows queued
+13:28:43 foreman   Opening 2026-09-17: 1 commits (replay)
+13:28:51 scout     c912840 is the only commit, and it's a broad initial build, so all the risk sits there. The riskiest file is `frontend/app/api/cerebra/[...path]/route.ts`, a catch-all API route that may forward arbitrary paths to a backend without validation or auth. Also check `.env.example` for real secrets and `frontend/.openai/hosting.json` for deployment settings that shouldn't be committed.
+13:28:51 qa        Checking baseline e582ab9
+13:28:51 qa        baseline e582ab9: clean, 0 tests passed
+13:28:51 qa        Checking c912840 "Build Cerebra multi-agent decision court"
+13:28:52 foreman   Pass failed, try 1 of 2: Pass 2026-09-17-c912840 failed at qa_c912840c6b6f: "npm was not found next to /usr/bin/node"
+13:29:52 foreman   Power is back. 2 steps already done, resuming at qa_c912840c6b6f
+13:29:52 qa        Checking c912840 "Build Cerebra multi-agent decision court"
+13:29:52 foreman   Pass failed, try 2 of 2: Pass 2026-09-17-c912840 failed at qa_c912840c6b6f: "npm was not found next to /usr/bin/node"
+Not published yet: no commit has been checked
+13:43:43 foreman   Opening 2026-09-18: 2 commits (replay)
+13:43:47 scout     Both commits are risky, and the main reasons are the same: each touches the API proxy route (`frontend/app/api/cerebra/[...path]/route.ts`) and adds a database migration.
+
+- **b1dfb51** is the riskiest. It adds agent identity (`002_agent_identity.sql`), so it likely affects auth and who is allowed to do what. It also changes `.env.example` and deployment setup, and the "MCP court tools" in the title suggest new capabilities. The list shows no MCP server or tool files, so I can't say where that code lives.
+- **0c9c79a** is next. Its migration (`003_memory_and_jobs.sql`) adds persistent memory and durable jobs, which means stored data and background work. It also changes `package.json` and `package-lock.json`, so new dependencies came in. I can't tell from this list whether any tests cover these changes.
+13:43:47 qa        Checking baseline c912840
+13:43:47 foreman   Pass failed, try 1 of 2: Pass 2026-09-18-0c9c79a failed at qa_baseline: "npm was not found next to /usr/bin/node"
+13:44:47 foreman   Power is back. 1 steps already done, resuming at qa_baseline
+13:44:47 qa        Checking baseline c912840
+13:44:47 foreman   Pass failed, try 2 of 2: Pass 2026-09-18-0c9c79a failed at qa_baseline: "npm was not found next to /usr/bin/node"
+Not published yet: no commit has been checked
+13:58:43 foreman   Opening 2026-09-20: 6 commits (replay)
+13:58:46 scout     Highest risk is 61c1a3c: it's a broad change touching the frontend, an API proxy route, a database migration (004_outcomes.sql), package.json, and the Claude provider all at once, which makes it hard to review and hard to roll back. Next is f503142, which adds owner-scoped run history across routes and both storage backends, so an access-control mistake could expose other users' data (8c94634 adds a test for this, which helps). Also worth a look are 1083a9f and ea27b31, which change the ruling engine and contracts across providers, so they could affect ruling outputs.
+13:58:46 qa        Checking baseline 0c9c79a
+13:58:46 foreman   Pass failed, try 1 of 2: Pass 2026-09-20-8c94634 failed at qa_baseline: "npm was not found next to /usr/bin/node"
+13:59:46 foreman   Power is back. 1 steps already done, resuming at qa_baseline
+13:59:46 qa        Checking baseline 0c9c79a
+13:59:46 foreman   Pass failed, try 2 of 2: Pass 2026-09-20-8c94634 failed at qa_baseline: "npm was not found next to /usr/bin/node"
+Not published yet: no commit has been checked
+14:58:34 foreman   The process restarted. Picking the shift back up
+14:58:34 foreman   Opening 2026-09-22, clocked in at 12:18: 4 commits (replay)
+14:58:38 scout     The riskiest is 6604827: it changes how judge confidence is computed across both providers, the court run, and case execution, so a calibration bug would quietly skew verdicts everywhere. Next is 4f40b0c, since it touches app.ts and route registration for anonymous access, where a rate-limit gap or misapplied middleware could expose the court endpoints or block legitimate users. c6a9db1 is lower risk but notable because it adds an API proxy route (`api/cerebra/[...path]`) in a duplicated frontend, which may drift from 7851982 and could forward requests unsafely.
+14:58:38 qa        Checking baseline 8c94634
+14:58:38 foreman   Pass failed, try 1 of 2: Pass 2026-09-22-4f40b0c failed at qa_baseline: "npm was not found next to /home/hatch/workspace/night-shift/bin/node"
+14:59:38 foreman   Power is back. 1 steps already done, resuming at qa_baseline
+14:59:38 qa        Checking baseline 8c94634
+14:59:38 foreman   Pass failed, try 2 of 2: Pass 2026-09-22-4f40b0c failed at qa_baseline: "npm was not found next to /home/hatch/workspace/night-shift/bin/node"
+Not published yet: no commit has been checked
+15:01:20 foreman   The process restarted. Picking the shift back up
+15:01:20 foreman   Opening 2026-09-22: 8 commits (replay)
+15:01:23 scout     Highest risk is da8374f: it touches 12 files across both frontends, the backend (execute-case, qwen-provider, job contracts), and adds a database migration (005_job_record_stage.sql), so a schema change and cross-layer behavior change ship together. Next is 1784306, which changes core court logic (run-court, ruling-engine, contracts) and qwen-provider, so it could alter rulings, though tests were updated alongside it. 22794d1 is small but touches the security rate limiter and was a build fix, so it's worth confirming the limiting behavior didn't change.
+15:01:23 qa        Checking baseline 4f40b0c
+15:02:13 qa        baseline 4f40b0c: problems in typecheck
+15:02:13 qa        Checking 22794d1 "Fix exactOptionalPropertyTypes mismatch that broke the Railway build"
+15:02:43 qa        22794d1 "Fix exactOptionalPropertyTypes mismatch that broke the Railway build": clean, 34 tests passed
+15:02:43 qa        Checking 1784306 "Fix two hitches in the Analyst/Challenger/Judge sequence"
+15:03:16 qa        1784306 "Fix two hitches in the Analyst/Challenger/Judge sequence": clean, 41 tests passed
+15:03:16 qa        Checking 64e708e "Zoom the site out 15% so more fits above the fold"
+15:03:47 qa        64e708e "Zoom the site out 15% so more fits above the fold": clean, 41 tests passed
+15:03:47 qa        Checking 25e6309 "Dial zoom back to 0.9 and scale content width to match"
+15:04:20 qa        25e6309 "Dial zoom back to 0.9 and scale content width to match": clean, 41 tests passed
+15:04:20 qa        Checking da8374f "Harden and surface the pre-decision record check"
+15:04:53 qa        da8374f "Harden and surface the pre-decision record check": clean, 46 tests passed
+15:04:53 qa        Checking ad50e04 "Make this a stock-only build: drop crypto, expand tickers, retheme card 03"
+15:05:25 qa        ad50e04 "Make this a stock-only build: drop crypto, expand tickers, retheme card 03": clean, 46 tests passed
+15:05:25 qa        Checking 4d59352 "Replace static brain hero with a rotating video render, labels removed"
+15:05:56 qa        4d59352 "Replace static brain hero with a rotating video render, labels removed": clean, 46 tests passed
+15:05:56 qa        Checking b7e4d7d "Trim the brain hero's zoomed first frame and blend its edges into the page"
+15:06:28 qa        b7e4d7d "Trim the brain hero's zoomed first frame and blend its edges into the page": clean, 46 tests passed
+15:06:28 detective Nothing broke in this window
+15:06:28 scribe    Filed 2026-09-22: 8 commits reviewed
+Not published: The operation was aborted due to timeout
+16:46:55 foreman   The process restarted. Picking the shift back up
+16:46:55 foreman   Opening 2026-09-29: 3 commits (replay)
+16:46:58 scout     Highest risk is dd53604: it adds a database migration (006_auto_outcomes.sql) alongside changes to the court's judging logic, a new replay-eval script, and duplicated edits across both frontend and frontend-railway. Next is ed89c52, which threads agent memory through core backend paths (run-court.ts, execute-case.ts, register-routes.ts, app.ts, contracts.ts), so a contract or wiring mistake could affect case execution broadly. 848dfb4 is smaller, but it changes prompts in llm-court.ts and the vote meaning in risk-check.ts, though it does include test changes.
+16:46:58 qa        Checking baseline b7e4d7d
+16:47:24 qa        baseline b7e4d7d: clean, 46 tests passed
+16:47:24 qa        Checking dd53604 "Make the court judge the measured setup, and close the learning loop"
+16:47:53 qa        dd53604 "Make the court judge the measured setup, and close the learning loop": clean, 60 tests passed
+16:47:53 qa        Checking ed89c52 "Hand the agent's saved strategy and beliefs to the court"
+16:48:18 qa        ed89c52 "Hand the agent's saved strategy and beliefs to the court": clean, 61 tests passed
+16:48:18 qa        Checking 848dfb4 "Spell out plan levels and what a judge's vote means"
+16:51:35 foreman   The process restarted. Picking the shift back up
+16:51:35 foreman   Power is back. 4 steps already done, resuming at qa_848dfb42d8eb
+16:51:35 qa        Checking 848dfb4 "Spell out plan levels and what a judge's vote means"
+16:52:03 qa        848dfb4 "Spell out plan levels and what a judge's vote means": clean, 62 tests passed
+16:52:03 detective Nothing broke in this window
+16:52:03 scribe    Filed 2026-09-29: 3 commits reviewed
+Not published: The operation was aborted due to timeout
+17:32:16 foreman   The process restarted. Picking the shift back up
+17:32:16 foreman   Opening 2026-10-01: 7 commits (replay)
+17:32:20 scout     Highest risk is 6963440: it touches 12 files across both frontends, agent contracts, case execution, memory, and court doctrine/risk-check, and it adds a new better-level path and context labeling with no test file in the commit. Next are b66d8c1 and 04fa0ab, which change the court's approval standard and remove the alternative-route logic in risk-check, llm-court, and doctrine, so they can shift trade approval behavior. Also watch 66d1bd1 for the market-features change that flags stale data, since errors there would quietly affect what the judges see.
+17:32:20 qa        Checking baseline 848dfb4

@@ -1,0 +1,137 @@
+{
+  "id": "workflow_checkpoint_1fb0d115-873a-4fec-9ac7-78a9b1350be9",
+  "phase": "after_superstep",
+  "superstep": 2,
+  "createdAt": "2026-12-23T13:28:51.877Z",
+  "completedNodeIds": [
+    "input",
+    "scout",
+    "qa_baseline"
+  ],
+  "scheduledNodeIds": [
+    "input",
+    "scout",
+    "qa_baseline"
+  ],
+  "matchedEdgeIds": [
+    "input-scout",
+    "scout-qa-baseline",
+    "qa-baseline-qa-c912840c6b6f"
+  ],
+  "nextNodeIds": [
+    "qa_c912840c6b6f"
+  ],
+  "state": {
+    "input": "2026-09-17-c912840",
+    "nodes": {
+      "input": "2026-09-17-c912840",
+      "scout": {
+        "id": "tool_call_3e7159c9-afaa-42eb-91e2-b14db17c7a06",
+        "name": "scout",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 8517
+        }
+      },
+      "qa_baseline": {
+        "id": "tool_call_5085a6bc-654a-495d-bd4a-25a1b985d385",
+        "name": "qa_baseline",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 108
+        }
+      }
+    },
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-23T13:28:43.224Z",
+        "endedAt": "2026-12-23T13:28:43.227Z",
+        "input": "2026-09-17-c912840",
+        "output": "2026-09-17-c912840"
+      },
+      {
+        "nodeId": "scout",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 1,
+        "startedAt": "2026-12-23T13:28:43.238Z",
+        "endedAt": "2026-12-23T13:28:51.758Z",
+        "input": "2026-09-17-c912840",
+        "output": {
+          "id": "tool_call_3e7159c9-afaa-42eb-91e2-b14db17c7a06",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 8517
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_3e7159c9-afaa-42eb-91e2-b14db17c7a06",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 8517
+          }
+        }
+      },
+      {
+        "nodeId": "qa_baseline",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 2,
+        "startedAt": "2026-12-23T13:28:51.768Z",
+        "endedAt": "2026-12-23T13:28:51.877Z",
+        "input": {
+          "id": "tool_call_3e7159c9-afaa-42eb-91e2-b14db17c7a06",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 8517
+          }
+        },
+        "output": {
+          "id": "tool_call_5085a6bc-654a-495d-bd4a-25a1b985d385",
+          "name": "qa_baseline",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 108
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_5085a6bc-654a-495d-bd4a-25a1b985d385",
+          "name": "qa_baseline",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 108
+          }
+        }
+      }
+    ]
+  },
+  "graphFingerprint": "aa2ff85788021c1a579fbe3dad2634e6c97b644964fc7d3dfb30fa43299ee5ef"
+}
