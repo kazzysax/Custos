@@ -1,0 +1,82 @@
+{
+  "id": "workflow_checkpoint_2b9c7f1d-86b1-4ba1-a170-817c32362396",
+  "phase": "after_superstep",
+  "superstep": 1,
+  "createdAt": "2026-12-23T13:58:46.308Z",
+  "completedNodeIds": [
+    "input",
+    "scout"
+  ],
+  "scheduledNodeIds": [
+    "input",
+    "scout"
+  ],
+  "matchedEdgeIds": [
+    "input-scout",
+    "scout-qa-baseline"
+  ],
+  "nextNodeIds": [
+    "qa_baseline"
+  ],
+  "state": {
+    "input": "2026-09-20-8c94634",
+    "nodes": {
+      "input": "2026-09-20-8c94634",
+      "scout": {
+        "id": "tool_call_519651e3-abac-45c3-b70d-56c6980b7666",
+        "name": "scout",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 2851
+        }
+      }
+    },
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-23T13:58:43.448Z",
+        "endedAt": "2026-12-23T13:58:43.448Z",
+        "input": "2026-09-20-8c94634",
+        "output": "2026-09-20-8c94634"
+      },
+      {
+        "nodeId": "scout",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 1,
+        "startedAt": "2026-12-23T13:58:43.456Z",
+        "endedAt": "2026-12-23T13:58:46.308Z",
+        "input": "2026-09-20-8c94634",
+        "output": {
+          "id": "tool_call_519651e3-abac-45c3-b70d-56c6980b7666",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 2851
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_519651e3-abac-45c3-b70d-56c6980b7666",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 2851
+          }
+        }
+      }
+    ]
+  },
+  "graphFingerprint": "cc8c04d308865b5e76b84641defdbd9c0dd4271c01dd001758d1f1ddb01889ec"
+}

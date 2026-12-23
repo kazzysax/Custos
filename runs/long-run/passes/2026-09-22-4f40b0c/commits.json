@@ -1,0 +1,86 @@
+[
+  {
+    "sha": "660482719706571dd30aa818338e8c15500876cd",
+    "short": "6604827",
+    "author": "KAZZYSAX",
+    "date": "2026-09-22T11:01:32+01:00",
+    "subject": "Close the loop: judge confidence self-calibrates from resolved outcomes",
+    "files": [
+      "README.md",
+      "src/agents/claude-provider.ts",
+      "src/agents/contracts.ts",
+      "src/agents/qwen-provider.ts",
+      "src/cases/execute-case.ts",
+      "src/court/calibration.ts",
+      "src/court/run-court.ts",
+      "test/calibration.test.ts",
+      "test/feedback-loop.test.ts"
+    ]
+  },
+  {
+    "sha": "78519825ecd3d68fda6821181f221dd55fc5ed01",
+    "short": "7851982",
+    "author": "KAZZYSAX",
+    "date": "2026-09-22T11:01:56+01:00",
+    "subject": "Fix a broken portal, reposition the pitch, and add a live progress view",
+    "files": [
+      "frontend/app/agents/agent-portal.tsx",
+      "frontend/app/docs/agents/agent-docs.tsx",
+      "frontend/app/globals.css",
+      "frontend/app/layout.tsx",
+      "frontend/app/page.tsx",
+      "frontend/components/court-panel.tsx",
+      "frontend/lib/cerebra.ts"
+    ]
+  },
+  {
+    "sha": "c6a9db1638f0e6b67ffefd7a975ae22ec55acc40",
+    "short": "c6a9db1",
+    "author": "KAZZYSAX",
+    "date": "2026-09-22T12:07:51+01:00",
+    "subject": "Add a Railway-deployable Next.js twin of the frontend",
+    "files": [
+      "frontend-railway/.gitignore",
+      "frontend-railway/app/agents/agent-portal.tsx",
+      "frontend-railway/app/agents/page.tsx",
+      "frontend-railway/app/api/cerebra/[...path]/route.ts",
+      "frontend-railway/app/docs/agents/agent-docs.tsx",
+      "frontend-railway/app/docs/agents/page.tsx",
+      "frontend-railway/app/globals.css",
+      "frontend-railway/app/icon.png",
+      "frontend-railway/app/layout.tsx",
+      "frontend-railway/app/page.tsx",
+      "frontend-railway/components/court-panel.tsx",
+      "frontend-railway/components/ui/badge.tsx",
+      "frontend-railway/components/ui/button.tsx",
+      "frontend-railway/components/ui/input.tsx",
+      "frontend-railway/components/ui/native-select.tsx",
+      "frontend-railway/components/ui/tabs.tsx",
+      "frontend-railway/components/ui/textarea.tsx",
+      "frontend-railway/lib/cerebra.ts",
+      "frontend-railway/lib/utils.ts",
+      "frontend-railway/next.config.ts",
+      "frontend-railway/package-lock.json",
+      "frontend-railway/package.json",
+      "frontend-railway/postcss.config.mjs",
+      "frontend-railway/public/cerebra-brain-hero.png",
+      "frontend-railway/public/cerebra-mark.png",
+      "frontend-railway/public/favicon.svg",
+      "frontend-railway/public/og.png",
+      "frontend-railway/tsconfig.json"
+    ]
+  },
+  {
+    "sha": "4f40b0ce8f94c054182a0d9787351f32bab41f25",
+    "short": "4f40b0c",
+    "author": "KAZZYSAX",
+    "date": "2026-09-22T12:18:39+01:00",
+    "subject": "Rate-limit anonymous court requests before opening the door to them",
+    "files": [
+      "src/app.ts",
+      "src/cases/register-routes.ts",
+      "src/security/anonymous-rate-limit.ts",
+      "test/anonymous-rate-limit.test.ts"
+    ]
+  }
+]

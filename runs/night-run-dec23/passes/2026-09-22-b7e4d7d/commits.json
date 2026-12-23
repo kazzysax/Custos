@@ -1,0 +1,117 @@
+[
+  {
+    "sha": "22794d179b2f0a228fdff8cc1d02c3fdcccc8b60",
+    "short": "22794d1",
+    "author": "KAZZYSAX",
+    "date": "2026-09-22T12:22:48+01:00",
+    "subject": "Fix exactOptionalPropertyTypes mismatch that broke the Railway build",
+    "files": [
+      "src/security/anonymous-rate-limit.ts"
+    ]
+  },
+  {
+    "sha": "1784306feb7f793f87f4b4e3a3b9e235c7d985c0",
+    "short": "1784306",
+    "author": "KAZZYSAX",
+    "date": "2026-09-22T14:46:58+01:00",
+    "subject": "Fix two hitches in the Analyst/Challenger/Judge sequence",
+    "files": [
+      "src/agents/qwen-provider.ts",
+      "src/court/run-court.ts",
+      "src/domain/contracts.ts",
+      "src/domain/ruling-engine.ts",
+      "test/court-run.test.ts",
+      "test/qwen-provider.test.ts"
+    ]
+  },
+  {
+    "sha": "64e708e91106b440f98a0bc41eb4eb4acd474b4f",
+    "short": "64e708e",
+    "author": "KAZZYSAX",
+    "date": "2026-09-22T15:01:01+01:00",
+    "subject": "Zoom the site out 15% so more fits above the fold",
+    "files": [
+      "frontend-railway/app/globals.css",
+      "frontend/app/globals.css"
+    ]
+  },
+  {
+    "sha": "25e6309696281a8275e96bc6dd557ac3f2f3698e",
+    "short": "25e6309",
+    "author": "KAZZYSAX",
+    "date": "2026-09-22T15:13:17+01:00",
+    "subject": "Dial zoom back to 0.9 and scale content width to match",
+    "files": [
+      "frontend-railway/app/globals.css",
+      "frontend/app/globals.css"
+    ]
+  },
+  {
+    "sha": "da8374f2f7750c285fa72dd14dd924b68525ddc9",
+    "short": "da8374f",
+    "author": "KAZZYSAX",
+    "date": "2026-09-22T15:48:04+01:00",
+    "subject": "Harden and surface the pre-decision record check",
+    "files": [
+      "frontend-railway/app/page.tsx",
+      "frontend-railway/components/court-panel.tsx",
+      "frontend-railway/lib/cerebra.ts",
+      "frontend/app/page.tsx",
+      "frontend/components/court-panel.tsx",
+      "frontend/lib/cerebra.ts",
+      "migrations/005_job_record_stage.sql",
+      "src/agents/qwen-provider.ts",
+      "src/cases/execute-case.ts",
+      "src/jobs/contracts.ts",
+      "test/execute-case.test.ts",
+      "test/qwen-provider.test.ts"
+    ]
+  },
+  {
+    "sha": "ad50e04d8a88dc4953f988e0ca9dae516a683e0e",
+    "short": "ad50e04",
+    "author": "KAZZYSAX",
+    "date": "2026-09-22T16:08:26+01:00",
+    "subject": "Make this a stock-only build: drop crypto, expand tickers, retheme card 03",
+    "files": [
+      "frontend-railway/app/globals.css",
+      "frontend-railway/app/layout.tsx",
+      "frontend-railway/app/page.tsx",
+      "frontend/app/globals.css",
+      "frontend/app/layout.tsx",
+      "frontend/app/page.tsx"
+    ]
+  },
+  {
+    "sha": "4d593521656dd111959ec843a182014d4382a9de",
+    "short": "4d59352",
+    "author": "KAZZYSAX",
+    "date": "2026-09-22T18:07:05+01:00",
+    "subject": "Replace static brain hero with a rotating video render, labels removed",
+    "files": [
+      "frontend-railway/app/globals.css",
+      "frontend-railway/app/page.tsx",
+      "frontend-railway/public/cerebra-brain.mp4",
+      "frontend-railway/public/cerebra-brain.webm",
+      "frontend/app/globals.css",
+      "frontend/app/page.tsx",
+      "frontend/public/cerebra-brain.mp4",
+      "frontend/public/cerebra-brain.webm"
+    ]
+  },
+  {
+    "sha": "b7e4d7ddf728ff76426b19b0d38d9df694394b0f",
+    "short": "b7e4d7d",
+    "author": "KAZZYSAX",
+    "date": "2026-09-22T21:45:38+01:00",
+    "subject": "Trim the brain hero's zoomed first frame and blend its edges into the page",
+    "files": [
+      "frontend-railway/app/globals.css",
+      "frontend-railway/public/cerebra-brain.mp4",
+      "frontend-railway/public/cerebra-brain.webm",
+      "frontend/app/globals.css",
+      "frontend/public/cerebra-brain.mp4",
+      "frontend/public/cerebra-brain.webm"
+    ]
+  }
+]

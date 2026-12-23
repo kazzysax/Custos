@@ -1,0 +1,104 @@
+[
+  {
+    "sha": "61c1a3c316e72df98dca91ad302b17030caec49d",
+    "short": "61c1a3c",
+    "author": "KAZZYSAX",
+    "date": "2026-09-20T21:03:20+01:00",
+    "subject": "Add doctrine outcomes and remove demo court UI",
+    "files": [
+      "frontend/app/agents/agent-portal.tsx",
+      "frontend/app/api/cerebra/[...path]/route.ts",
+      "frontend/app/globals.css",
+      "frontend/app/icon.png",
+      "frontend/app/page.tsx",
+      "frontend/components/court-panel.tsx",
+      "frontend/lib/cerebra.ts",
+      "frontend/public/cerebra-brain-hero.png",
+      "frontend/public/cerebra-mark.png",
+      "migrations/004_outcomes.sql",
+      "package.json",
+      "src/agents/claude-provider.ts",
+      "src/agents/contracts.ts",
+      "src/agents/qwen-provider.ts",
+      "src/app.ts",
+      "src/cases/execute-case.ts",
+      "src/court/doctrine.ts",
+      "src/court/precedent.ts",
+      "src/court/run-court.ts",
+      "src/domain/contracts.ts",
+      "src/index.ts",
+      "src/outcomes/contracts.ts",
+      "src/outcomes/register-routes.ts",
+      "src/storage/contracts.ts",
+      "src/storage/memory-repository.ts",
+      "src/storage/migrate.ts",
+      "src/storage/postgres-repository.ts",
+      "src/storage/run-migrations.ts",
+      "test/court-run.test.ts",
+      "test/precedent.test.ts"
+    ]
+  },
+  {
+    "sha": "d6b3e0bfb19286c61b2f00821c296bd85618f6cd",
+    "short": "d6b3e0b",
+    "author": "KAZZYSAX",
+    "date": "2026-09-20T21:54:52+01:00",
+    "subject": "Normalize duplicated Qwen evidence path segments",
+    "files": [
+      "src/agents/qwen-provider.ts"
+    ]
+  },
+  {
+    "sha": "1083a9fb51d46885c06bfe1dc80690e149d56673",
+    "short": "1083a9f",
+    "author": "KAZZYSAX",
+    "date": "2026-09-20T22:09:47+01:00",
+    "subject": "Add evidence-bound advisory recommendations",
+    "files": [
+      "src/agents/contracts.ts",
+      "src/agents/mock-provider.ts",
+      "src/court/run-court.ts",
+      "src/domain/contracts.ts",
+      "src/domain/report-renderer.ts",
+      "src/domain/ruling-engine.ts"
+    ]
+  },
+  {
+    "sha": "ea27b318d82b4d3c8d48d6b8b04376764bc5a1e1",
+    "short": "ea27b31",
+    "author": "KAZZYSAX",
+    "date": "2026-09-20T22:13:02+01:00",
+    "subject": "Recommend evidence-bound alternatives for opposed rulings",
+    "files": [
+      "src/agents/claude-provider.ts",
+      "src/agents/contracts.ts",
+      "src/agents/mock-provider.ts",
+      "src/agents/qwen-provider.ts",
+      "src/domain/contracts.ts",
+      "src/domain/ruling-engine.ts"
+    ]
+  },
+  {
+    "sha": "f503142a431d17f5536ba2840a076b13a8f6f921",
+    "short": "f503142",
+    "author": "KAZZYSAX",
+    "date": "2026-09-20T22:33:04+01:00",
+    "subject": "Add owner-scoped court run history",
+    "files": [
+      "src/cases/register-routes.ts",
+      "src/storage/contracts.ts",
+      "src/storage/memory-repository.ts",
+      "src/storage/postgres-repository.ts"
+    ]
+  },
+  {
+    "sha": "8c94634a91d30fe918cfe25c2072728ae5bd6fa7",
+    "short": "8c94634",
+    "author": "KAZZYSAX",
+    "date": "2026-09-20T22:39:08+01:00",
+    "subject": "Test private court history isolation",
+    "files": [
+      "test/identity.test.ts"
+    ]
+  }
+]

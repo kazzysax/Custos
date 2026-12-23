@@ -1,0 +1,82 @@
+{
+  "id": "workflow_checkpoint_59a46c9a-4efb-4948-a706-8a21610c24fa",
+  "phase": "after_superstep",
+  "superstep": 1,
+  "createdAt": "2026-12-23T14:58:38.088Z",
+  "completedNodeIds": [
+    "input",
+    "scout"
+  ],
+  "scheduledNodeIds": [
+    "input",
+    "scout"
+  ],
+  "matchedEdgeIds": [
+    "input-scout",
+    "scout-qa-baseline"
+  ],
+  "nextNodeIds": [
+    "qa_baseline"
+  ],
+  "state": {
+    "input": "2026-09-22-4f40b0c",
+    "nodes": {
+      "input": "2026-09-22-4f40b0c",
+      "scout": {
+        "id": "tool_call_bf6181ce-cad3-4b74-a517-407e8b2490ec",
+        "name": "scout",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 3593
+        }
+      }
+    },
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-23T14:58:34.473Z",
+        "endedAt": "2026-12-23T14:58:34.478Z",
+        "input": "2026-09-22-4f40b0c",
+        "output": "2026-09-22-4f40b0c"
+      },
+      {
+        "nodeId": "scout",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 1,
+        "startedAt": "2026-12-23T14:58:34.490Z",
+        "endedAt": "2026-12-23T14:58:38.087Z",
+        "input": "2026-09-22-4f40b0c",
+        "output": {
+          "id": "tool_call_bf6181ce-cad3-4b74-a517-407e8b2490ec",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 3593
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_bf6181ce-cad3-4b74-a517-407e8b2490ec",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 3593
+          }
+        }
+      }
+    ]
+  },
+  "graphFingerprint": "f192b39796b8b4f5d2961f37d7b54adacb0dee1ad433b7e772ee2690f0590cf8"
+}
