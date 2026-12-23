@@ -1,0 +1,548 @@
+{
+  "pass": "2026-09-18-0c9c79a",
+  "window": {
+    "id": "2026-09-18-0c9c79a",
+    "base": "c912840c6b6f6e1723d42e63a3a8ffd04f2b578a",
+    "head": "0c9c79adfe11cc5242cc3756c029103d7660a151",
+    "label": "2026-09-18",
+    "mode": "replay"
+  },
+  "commits": [
+    {
+      "sha": "b1dfb5168f13580e667ce64878bd6b287cf79d94",
+      "short": "b1dfb51",
+      "author": "KAZZYSAX",
+      "date": "2026-09-18T00:25:17+01:00",
+      "subject": "Complete agent identity, MCP court tools, and deployment setup",
+      "files": [
+        ".env.example",
+        "README.md",
+        "frontend/.oxlintrc.json",
+        "frontend/app/api/cerebra/[...path]/route.ts",
+        "frontend/app/docs/agents/agent-docs.tsx",
+        "frontend/app/docs/agents/page.tsx",
+        "frontend/app/globals.css",
+        "frontend/app/layout.tsx",
+        "frontend/app/page.tsx",
+        "frontend/lib/cerebra.ts",
+        "frontend/public/og.png",
+        "migrations/002_agent_identity.sql",
+        "package-lock.json",
+        "package.json",
+        "railway.json",
+        "src/app.ts",
+        "src/cases/register-routes.ts",
+        "src/config.ts",
+        "src/identity/auth.ts",
+        "src/identity/context.ts",
+        "src/identity/contracts.ts",
+        "src/identity/memory-repository.ts",
+        "src/identity/postgres-repository.ts",
+        "src/identity/register-routes.ts",
+        "src/identity/repository-factory.ts",
+        "src/index.ts",
+        "src/mcp/create-server.ts",
+        "src/storage/contracts.ts",
+        "src/storage/memory-repository.ts",
+        "src/storage/migrate.ts",
+        "src/storage/postgres-repository.ts",
+        "test/app.test.ts",
+        "test/identity.test.ts"
+      ]
+    },
+    {
+      "sha": "0c9c79adfe11cc5242cc3756c029103d7660a151",
+      "short": "0c9c79a",
+      "author": "KAZZYSAX",
+      "date": "2026-09-18T01:05:08+01:00",
+      "subject": "Add persistent agent memory and durable court jobs",
+      "files": [
+        ".env.example",
+        "README.md",
+        "frontend/app/agents/agent-portal.tsx",
+        "frontend/app/agents/page.tsx",
+        "frontend/app/api/cerebra/[...path]/route.ts",
+        "frontend/app/docs/agents/agent-docs.tsx",
+        "frontend/app/globals.css",
+        "frontend/app/page.tsx",
+        "frontend/lib/cerebra.ts",
+        "migrations/003_memory_and_jobs.sql",
+        "package-lock.json",
+        "package.json",
+        "src/app.ts",
+        "src/cases/execute-case.ts",
+        "src/cases/register-routes.ts",
+        "src/config.ts",
+        "src/index.ts",
+        "src/jobs/contracts.ts",
+        "src/jobs/memory-repository.ts",
+        "src/jobs/postgres-repository.ts",
+        "src/jobs/register-routes.ts",
+        "src/jobs/repository-factory.ts",
+        "src/jobs/worker.ts",
+        "src/mcp/create-server.ts",
+        "src/memory/contracts.ts",
+        "src/memory/memory-repository.ts",
+        "src/memory/postgres-repository.ts",
+        "src/memory/register-routes.ts",
+        "src/memory/repository-factory.ts",
+        "test/app.test.ts",
+        "test/memory-and-jobs.test.ts"
+      ]
+    }
+  ],
+  "healths": [
+    {
+      "sha": "c912840c6b6f6e1723d42e63a3a8ffd04f2b578a",
+      "checks": [
+        {
+          "name": "typecheck",
+          "kind": "script",
+          "runs": 1,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "health and metadata endpoints expose the court topology",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "MCP endpoint exposes Cerebra tools",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint returns Analyst, Challenger, votes, and dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint rejects cases without evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "collects ticker, orderbook, and candle evidence through the Bitget SDK contract",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "surfaces a failed Bitget safe invocation",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists the case, court run, three opinions, and dissent report",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "requires evidence for manual cases and refuses to refresh them",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "runs the full mock court and preserves the risk judge dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns an incomplete report when one model judge fails",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "creates a Claude provider without making a network request",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "refuses to start Claude mode without an API key",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "records the losing judge as dissent in a 2-1 decision",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns inconclusive when no side has two votes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns incomplete when a judge times out",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "invalidates a report when a judge cites unknown evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "test suite",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        }
+      ],
+      "testsPassed": 16,
+      "durationMs": 8574
+    },
+    {
+      "sha": "b1dfb5168f13580e667ce64878bd6b287cf79d94",
+      "checks": [
+        {
+          "name": "typecheck",
+          "kind": "script",
+          "runs": 1,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "health and metadata endpoints expose the court topology",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "MCP endpoint exposes Cerebra tools",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint returns Analyst, Challenger, votes, and dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint rejects cases without evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "collects ticker, orderbook, and candle evidence through the Bitget SDK contract",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "surfaces a failed Bitget safe invocation",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists the case, court run, three opinions, and dissent report",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "requires evidence for manual cases and refuses to refresh them",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "runs the full mock court and preserves the risk judge dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns an incomplete report when one model judge fails",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "agent identity issues one-time keys and protects authenticated routes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "rotated keys are invalidated and case data is isolated by agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "creates a Claude provider without making a network request",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "refuses to start Claude mode without an API key",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "records the losing judge as dissent in a 2-1 decision",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns inconclusive when no side has two votes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns incomplete when a judge times out",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "invalidates a report when a judge cites unknown evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "test suite",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        }
+      ],
+      "testsPassed": 18,
+      "durationMs": 24735
+    },
+    {
+      "sha": "0c9c79adfe11cc5242cc3756c029103d7660a151",
+      "checks": [
+        {
+          "name": "typecheck",
+          "kind": "script",
+          "runs": 1,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "health and metadata endpoints expose the court topology",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "MCP endpoint exposes Cerebra tools",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint returns Analyst, Challenger, votes, and dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint rejects cases without evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "collects ticker, orderbook, and candle evidence through the Bitget SDK contract",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "surfaces a failed Bitget safe invocation",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists the case, court run, three opinions, and dissent report",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "requires evidence for manual cases and refuses to refresh them",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "runs the full mock court and preserves the risk judge dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns an incomplete report when one model judge fails",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "agent identity issues one-time keys and protects authenticated routes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "rotated keys are invalidated and case data is isolated by agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists strategy versions, impressions, and restorable checkpoints per agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "claims and completes an addressable durable court job",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "job API deduplicates submissions and exposes completed progress to its owner",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "creates a Claude provider without making a network request",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "refuses to start Claude mode without an API key",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "records the losing judge as dissent in a 2-1 decision",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns inconclusive when no side has two votes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns incomplete when a judge times out",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "invalidates a report when a judge cites unknown evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "test suite",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        }
+      ],
+      "testsPassed": 21,
+      "durationMs": 25748
+    }
+  ],
+  "findings": [],
+  "fixes": [],
+  "brief": "Both commits carry risk, with b1dfb51 slightly ahead: it adds agent identity and MCP court tools, and it touches the API proxy route (`frontend/app/api/cerebra/[...path]/route.ts`) along with migration 002_agent_identity.sql, so auth or schema mistakes would matter most there. 0c9c79a also changes that same proxy route and adds migration 003_memory_and_jobs.sql plus dependency changes (`package.json`, `package-lock.json`), so durable jobs and persistent memory could introduce data and supply-chain issues. Note that the migration numbering (002, then 003) suggests 0c9c79a may depend on b1dfb51's schema, so order of application is worth checking; I can't see the diffs, so this is based only on the file lists.",
+  "endedAt": "2026-12-23T16:16:46.068Z"
+}

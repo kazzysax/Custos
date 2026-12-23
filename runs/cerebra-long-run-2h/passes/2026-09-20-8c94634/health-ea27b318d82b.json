@@ -1,0 +1,175 @@
+{
+  "sha": "ea27b318d82b4d3c8d48d6b8b04376764bc5a1e1",
+  "checks": [
+    {
+      "name": "typecheck",
+      "kind": "script",
+      "runs": 1,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "health and metadata endpoints expose the court topology",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "MCP endpoint exposes Cerebra tools",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "court-run endpoint returns Analyst, Challenger, votes, and dissent",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "court-run endpoint rejects cases without evidence",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "collects ticker, orderbook, and candle evidence through the Bitget SDK contract",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "surfaces a failed Bitget safe invocation",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "persists the case, court run, three opinions, and dissent report",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "requires evidence for manual cases and refuses to refresh them",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "runs the full mock court and preserves the risk judge dissent",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "returns an incomplete report when one model judge fails",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "agent identity issues one-time keys and protects authenticated routes",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "rotated keys are invalidated and case data is isolated by agent",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "persists strategy versions, impressions, and restorable checkpoints per agent",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "claims and completes an addressable durable court job",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "job API deduplicates submissions and exposes completed progress to its owner",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "retrieves only relevant owner-scoped completed rulings as precedents",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "creates a Claude provider without making a network request",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "refuses to start Claude mode without an API key",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "records the losing judge as dissent in a 2-1 decision",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "returns inconclusive when no side has two votes",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "returns incomplete when a judge times out",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "invalidates a report when a judge cites unknown evidence",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    },
+    {
+      "name": "test suite",
+      "kind": "test",
+      "runs": 2,
+      "failures": 0,
+      "outcome": "pass"
+    }
+  ],
+  "testsPassed": 22,
+  "durationMs": 13965
+}

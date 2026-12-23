@@ -1,0 +1,68 @@
+[
+  {
+    "findingId": "T1",
+    "attempt": 1,
+    "branch": "custos/fix-b66d8c1-t1",
+    "author": "Tirion",
+    "explanation": "**Work order: fix test\\app.test.ts after the doctrine v3 bump (b66d8c1)**\n\n**Caveat:** the log shows only \"test failed\" for the file, not the assertion. The diagnosis below is the most likely cause, so confirm it first.\n\n**Likely root cause:** b66d8c1 changed `advisoryDoctrineV2.version` from \"v2\" to \"v3\" in `src/court/doctrine.ts`. `test/app.test.ts` probably still asserts the old version, either as a literal \"v2\" or in a stored or serialized ruling that includes the doctrine.\n\n**Steps:**\n1. Run `test/app.test.ts` alone and read the actual assertion error.\n2. Search that file for \"v2\", doctrine version, and any expected judge prompt or payload that lacks `planStandard`.\n3. If it is the version, update the expectation in `test/app.test.ts` to \"v3\". Better, read the version from the exported doctrine instead of hardcoding it.\n4. If the failure is something else, fix the real cause. `planStandard` already handles null or undefined routes, so don't loosen it.\n\nDon't change the doctrine text or skip the test.",
+    "diff": "",
+    "verdict": "rejected",
+    "reasons": [
+      "The patch changed nothing."
+    ],
+    "reruns": 5,
+    "stamps": [
+      {
+        "by": "Checks",
+        "verdict": "refused",
+        "note": "The patch changed nothing.",
+        "at": "2026-12-23T17:10:11.392Z"
+      },
+      {
+        "by": "Tirion",
+        "verdict": "not reached",
+        "note": "An earlier checker sent the patch back",
+        "at": "2026-12-23T17:10:11.392Z"
+      },
+      {
+        "by": "Reviewer",
+        "verdict": "not reached",
+        "note": "An earlier checker sent the patch back",
+        "at": "2026-12-23T17:10:11.392Z"
+      }
+    ]
+  },
+  {
+    "findingId": "T1",
+    "attempt": 2,
+    "branch": "custos/fix-b66d8c1-t1",
+    "author": "Tirion",
+    "explanation": "**Work order: fix test\\app.test.ts**\n\n**Root cause (best evidence, unconfirmed):** Commit b66d8c1 bumped `advisoryDoctrineV2.version` from \"v2\" to \"v3\" in `src/court/doctrine.ts`. The summary shows only \"test failed\" with no assertion text. The most likely cause is that `test/app.test.ts` still hardcodes the old doctrine version \"v2\". The bump was intentional, so the test is stale, not the source.\n\n**Steps:**\n1. Run only `test/app.test.ts` and read the actual assertion error. Confirm it concerns the doctrine version.\n2. In `test/app.test.ts`, change each expectation of the doctrine version from \"v2\" to \"v3\". Check for any doctrine id/version pair in fixtures or response-shape assertions as well.\n3. Do not touch `doctrine.ts`, and do not weaken or skip the assertion.\n4. If the error is something else, such as a changed judge prompt payload, update that expectation to include `planStandard`. Report what you found.\n5. Re-run the full suite.",
+    "diff": "",
+    "verdict": "rejected",
+    "reasons": [
+      "The patch changed nothing."
+    ],
+    "reruns": 5,
+    "stamps": [
+      {
+        "by": "Checks",
+        "verdict": "refused",
+        "note": "The patch changed nothing.",
+        "at": "2026-12-23T17:11:16.275Z"
+      },
+      {
+        "by": "Tirion",
+        "verdict": "not reached",
+        "note": "An earlier checker sent the patch back",
+        "at": "2026-12-23T17:11:16.275Z"
+      },
+      {
+        "by": "Reviewer",
+        "verdict": "not reached",
+        "note": "An earlier checker sent the patch back",
+        "at": "2026-12-23T17:11:16.275Z"
+      }
+    ]
+  }
+]

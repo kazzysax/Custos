@@ -1,0 +1,11 @@
+[
+  {
+    "id": "T1",
+    "kind": "regression",
+    "culprit": "4f40b0ce8f94c054182a0d9787351f32bab41f25",
+    "check": "typecheck",
+    "failures": 1,
+    "runs": 4,
+    "detail": "src/app.ts(115,125): error TS2345: Argument of type '{ windowMs?: number | undefined; maxRequests?: number | undefined; now?: (() => number) | undefined; } | undefined' is not assignable to parameter of type '{ windowMs?: number; maxRequests?: number; now?: () => number; } | undefined'.\n  Type '{ windowMs?: number | undefined; maxRequests?: number | undefined; now?: (() => number) | undefined; }' is not assignable to type '{ windowMs?: number; maxRequests?: number; now?: () => number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.\n    Types of property 'windowMs' are incompatible.\n      Type 'number | undefined' is not assignable to type 'number'.\n        Type 'undefined' is not assignable to type 'number'."
+  }
+]

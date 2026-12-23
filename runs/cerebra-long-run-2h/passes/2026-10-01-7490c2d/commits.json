@@ -1,0 +1,101 @@
+[
+  {
+    "sha": "66d1bd1327a7a9a44f309d8ec5b419c4b2a088ac",
+    "short": "66d1bd1",
+    "author": "KAZZYSAX",
+    "date": "2026-10-01T18:31:48+01:00",
+    "subject": "Stop models misreading reference plans, and flag stale market data",
+    "files": [
+      "src/agents/llm-court.ts",
+      "src/court/risk-check.ts",
+      "src/evidence/market-features.ts",
+      "test/audit-fixes.test.ts"
+    ]
+  },
+  {
+    "sha": "b66d8c1fbb8be9d6a3aac768c5d20873a29d2eaa",
+    "short": "b66d8c1",
+    "author": "KAZZYSAX",
+    "date": "2026-10-01T18:40:35+01:00",
+    "subject": "Give judges a computed plan standard so clean setups can be approved",
+    "files": [
+      "src/agents/llm-court.ts",
+      "src/court/doctrine.ts",
+      "src/court/risk-check.ts",
+      "test/audit-fixes.test.ts"
+    ]
+  },
+  {
+    "sha": "19a3e36e37e30c6ab569dcfecb954f12a0e332c4",
+    "short": "19a3e36",
+    "author": "KAZZYSAX",
+    "date": "2026-10-01T18:53:01+01:00",
+    "subject": "Offer the trend-side plan when the Analyst stands aside or fights the trend",
+    "files": [
+      "src/agents/llm-court.ts",
+      "src/court/risk-check.ts",
+      "src/court/run-court.ts",
+      "test/audit-fixes.test.ts"
+    ]
+  },
+  {
+    "sha": "04fa0abbb67059a24fee308a1f5f3269c3423fab",
+    "short": "04fa0ab",
+    "author": "KAZZYSAX",
+    "date": "2026-10-01T18:54:52+01:00",
+    "subject": "Remove the court-supplied alternative route; keep alternatives the judges' call",
+    "files": [
+      "src/agents/llm-court.ts",
+      "src/court/risk-check.ts",
+      "src/court/run-court.ts",
+      "test/audit-fixes.test.ts"
+    ]
+  },
+  {
+    "sha": "6963440dfea9e4f60038729550af9f67cb8bce9d",
+    "short": "6963440",
+    "author": "KAZZYSAX",
+    "date": "2026-10-01T19:07:56+01:00",
+    "subject": "Add optional judge-proposed better levels; label remembered context by age",
+    "files": [
+      "frontend-railway/app/page.tsx",
+      "frontend-railway/lib/cerebra.ts",
+      "frontend/app/page.tsx",
+      "frontend/lib/cerebra.ts",
+      "src/agents/contracts.ts",
+      "src/agents/llm-court.ts",
+      "src/agents/mock-provider.ts",
+      "src/cases/execute-case.ts",
+      "src/court/agent-memory.ts",
+      "src/court/better-level.ts",
+      "src/court/doctrine.ts",
+      "src/court/risk-check.ts",
+      "src/court/run-court.ts",
+      "src/domain/contracts.ts",
+      "src/evidence/market-features.ts",
+      "test/audit-fixes.test.ts"
+    ]
+  },
+  {
+    "sha": "3405a8424a14833cc1fdaf86ecc7f1089e49d87a",
+    "short": "3405a84",
+    "author": "KAZZYSAX",
+    "date": "2026-10-01T19:54:12+01:00",
+    "subject": "Accept empty JSON bodies on action routes",
+    "files": [
+      "src/app.ts",
+      "test/audit-fixes.test.ts"
+    ]
+  },
+  {
+    "sha": "7490c2d840c862e28ef875661d95a6f23cabf811",
+    "short": "7490c2d",
+    "author": "KAZZYSAX",
+    "date": "2026-10-01T20:33:22+01:00",
+    "subject": "Give judges a separate target limit so they stop comparing it with the stop limit",
+    "files": [
+      "src/agents/llm-court.ts",
+      "src/court/risk-check.ts"
+    ]
+  }
+]

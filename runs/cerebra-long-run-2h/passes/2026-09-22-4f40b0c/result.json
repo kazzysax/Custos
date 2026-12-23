@@ -1,0 +1,1272 @@
+{
+  "pass": "2026-09-22-4f40b0c",
+  "window": {
+    "id": "2026-09-22-4f40b0c",
+    "base": "8c94634a91d30fe918cfe25c2072728ae5bd6fa7",
+    "head": "4f40b0ce8f94c054182a0d9787351f32bab41f25",
+    "label": "2026-09-22, clocked in at 12:18",
+    "mode": "replay"
+  },
+  "commits": [
+    {
+      "sha": "660482719706571dd30aa818338e8c15500876cd",
+      "short": "6604827",
+      "author": "KAZZYSAX",
+      "date": "2026-09-22T11:01:32+01:00",
+      "subject": "Close the loop: judge confidence self-calibrates from resolved outcomes",
+      "files": [
+        "README.md",
+        "src/agents/claude-provider.ts",
+        "src/agents/contracts.ts",
+        "src/agents/qwen-provider.ts",
+        "src/cases/execute-case.ts",
+        "src/court/calibration.ts",
+        "src/court/run-court.ts",
+        "test/calibration.test.ts",
+        "test/feedback-loop.test.ts"
+      ]
+    },
+    {
+      "sha": "78519825ecd3d68fda6821181f221dd55fc5ed01",
+      "short": "7851982",
+      "author": "KAZZYSAX",
+      "date": "2026-09-22T11:01:56+01:00",
+      "subject": "Fix a broken portal, reposition the pitch, and add a live progress view",
+      "files": [
+        "frontend/app/agents/agent-portal.tsx",
+        "frontend/app/docs/agents/agent-docs.tsx",
+        "frontend/app/globals.css",
+        "frontend/app/layout.tsx",
+        "frontend/app/page.tsx",
+        "frontend/components/court-panel.tsx",
+        "frontend/lib/cerebra.ts"
+      ]
+    },
+    {
+      "sha": "c6a9db1638f0e6b67ffefd7a975ae22ec55acc40",
+      "short": "c6a9db1",
+      "author": "KAZZYSAX",
+      "date": "2026-09-22T12:07:51+01:00",
+      "subject": "Add a Railway-deployable Next.js twin of the frontend",
+      "files": [
+        "frontend-railway/.gitignore",
+        "frontend-railway/app/agents/agent-portal.tsx",
+        "frontend-railway/app/agents/page.tsx",
+        "frontend-railway/app/api/cerebra/[...path]/route.ts",
+        "frontend-railway/app/docs/agents/agent-docs.tsx",
+        "frontend-railway/app/docs/agents/page.tsx",
+        "frontend-railway/app/globals.css",
+        "frontend-railway/app/icon.png",
+        "frontend-railway/app/layout.tsx",
+        "frontend-railway/app/page.tsx",
+        "frontend-railway/components/court-panel.tsx",
+        "frontend-railway/components/ui/badge.tsx",
+        "frontend-railway/components/ui/button.tsx",
+        "frontend-railway/components/ui/input.tsx",
+        "frontend-railway/components/ui/native-select.tsx",
+        "frontend-railway/components/ui/tabs.tsx",
+        "frontend-railway/components/ui/textarea.tsx",
+        "frontend-railway/lib/cerebra.ts",
+        "frontend-railway/lib/utils.ts",
+        "frontend-railway/next.config.ts",
+        "frontend-railway/package-lock.json",
+        "frontend-railway/package.json",
+        "frontend-railway/postcss.config.mjs",
+        "frontend-railway/public/cerebra-brain-hero.png",
+        "frontend-railway/public/cerebra-mark.png",
+        "frontend-railway/public/favicon.svg",
+        "frontend-railway/public/og.png",
+        "frontend-railway/tsconfig.json"
+      ]
+    },
+    {
+      "sha": "4f40b0ce8f94c054182a0d9787351f32bab41f25",
+      "short": "4f40b0c",
+      "author": "KAZZYSAX",
+      "date": "2026-09-22T12:18:39+01:00",
+      "subject": "Rate-limit anonymous court requests before opening the door to them",
+      "files": [
+        "src/app.ts",
+        "src/cases/register-routes.ts",
+        "src/security/anonymous-rate-limit.ts",
+        "test/anonymous-rate-limit.test.ts"
+      ]
+    }
+  ],
+  "healths": [
+    {
+      "sha": "8c94634a91d30fe918cfe25c2072728ae5bd6fa7",
+      "checks": [
+        {
+          "name": "typecheck",
+          "kind": "script",
+          "runs": 1,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "health and metadata endpoints expose the court topology",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "MCP endpoint exposes Cerebra tools",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint returns Analyst, Challenger, votes, and dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint rejects cases without evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "collects ticker, orderbook, and candle evidence through the Bitget SDK contract",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "surfaces a failed Bitget safe invocation",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists the case, court run, three opinions, and dissent report",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "requires evidence for manual cases and refuses to refresh them",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "runs the full mock court and preserves the risk judge dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns an incomplete report when one model judge fails",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "agent identity issues one-time keys and protects authenticated routes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "rotated keys are invalidated and case data is isolated by agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists strategy versions, impressions, and restorable checkpoints per agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "claims and completes an addressable durable court job",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "job API deduplicates submissions and exposes completed progress to its owner",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "retrieves only relevant owner-scoped completed rulings as precedents",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "creates a Claude provider without making a network request",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "refuses to start Claude mode without an API key",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "records the losing judge as dissent in a 2-1 decision",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns inconclusive when no side has two votes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns incomplete when a judge times out",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "invalidates a report when a judge cites unknown evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "test suite",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        }
+      ],
+      "testsPassed": 22,
+      "durationMs": 10451
+    },
+    {
+      "sha": "660482719706571dd30aa818338e8c15500876cd",
+      "checks": [
+        {
+          "name": "typecheck",
+          "kind": "script",
+          "runs": 1,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "health and metadata endpoints expose the court topology",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "MCP endpoint exposes Cerebra tools",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint returns Analyst, Challenger, votes, and dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint rejects cases without evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "collects ticker, orderbook, and candle evidence through the Bitget SDK contract",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "surfaces a failed Bitget safe invocation",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "leaves confidence untouched when there is no calibration record",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "leaves confidence untouched below the resolved-outcome threshold",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "leaves confidence untouched when nothing has resolved yet",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "shrinks confidence toward a poor track record once enough outcomes resolved",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "pulls confidence upward toward a strong track record",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "more resolved history pulls harder toward the track record, up to the shrinkage cap",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "never pushes confidence outside [0, 1]",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists the case, court run, three opinions, and dissent report",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "requires evidence for manual cases and refuses to refresh them",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "runs the full mock court and preserves the risk judge dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns an incomplete report when one model judge fails",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "post-trade outcomes feed back into a judge's confidence on the next ruling",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "agent identity issues one-time keys and protects authenticated routes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "rotated keys are invalidated and case data is isolated by agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists strategy versions, impressions, and restorable checkpoints per agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "claims and completes an addressable durable court job",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "job API deduplicates submissions and exposes completed progress to its owner",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "retrieves only relevant owner-scoped completed rulings as precedents",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "creates a Claude provider without making a network request",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "refuses to start Claude mode without an API key",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "records the losing judge as dissent in a 2-1 decision",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns inconclusive when no side has two votes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns incomplete when a judge times out",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "invalidates a report when a judge cites unknown evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "test suite",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        }
+      ],
+      "testsPassed": 30,
+      "durationMs": 13031
+    },
+    {
+      "sha": "78519825ecd3d68fda6821181f221dd55fc5ed01",
+      "checks": [
+        {
+          "name": "typecheck",
+          "kind": "script",
+          "runs": 1,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "health and metadata endpoints expose the court topology",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "MCP endpoint exposes Cerebra tools",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint returns Analyst, Challenger, votes, and dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint rejects cases without evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "collects ticker, orderbook, and candle evidence through the Bitget SDK contract",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "surfaces a failed Bitget safe invocation",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "leaves confidence untouched when there is no calibration record",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "leaves confidence untouched below the resolved-outcome threshold",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "leaves confidence untouched when nothing has resolved yet",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "shrinks confidence toward a poor track record once enough outcomes resolved",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "pulls confidence upward toward a strong track record",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "more resolved history pulls harder toward the track record, up to the shrinkage cap",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "never pushes confidence outside [0, 1]",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists the case, court run, three opinions, and dissent report",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "requires evidence for manual cases and refuses to refresh them",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "runs the full mock court and preserves the risk judge dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns an incomplete report when one model judge fails",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "post-trade outcomes feed back into a judge's confidence on the next ruling",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "agent identity issues one-time keys and protects authenticated routes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "rotated keys are invalidated and case data is isolated by agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists strategy versions, impressions, and restorable checkpoints per agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "claims and completes an addressable durable court job",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "job API deduplicates submissions and exposes completed progress to its owner",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "retrieves only relevant owner-scoped completed rulings as precedents",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "creates a Claude provider without making a network request",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "refuses to start Claude mode without an API key",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "records the losing judge as dissent in a 2-1 decision",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns inconclusive when no side has two votes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns incomplete when a judge times out",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "invalidates a report when a judge cites unknown evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "test suite",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        }
+      ],
+      "testsPassed": 30,
+      "durationMs": 13390
+    },
+    {
+      "sha": "c6a9db1638f0e6b67ffefd7a975ae22ec55acc40",
+      "checks": [
+        {
+          "name": "typecheck",
+          "kind": "script",
+          "runs": 1,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "health and metadata endpoints expose the court topology",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "MCP endpoint exposes Cerebra tools",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint returns Analyst, Challenger, votes, and dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint rejects cases without evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "collects ticker, orderbook, and candle evidence through the Bitget SDK contract",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "surfaces a failed Bitget safe invocation",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "leaves confidence untouched when there is no calibration record",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "leaves confidence untouched below the resolved-outcome threshold",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "leaves confidence untouched when nothing has resolved yet",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "shrinks confidence toward a poor track record once enough outcomes resolved",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "pulls confidence upward toward a strong track record",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "more resolved history pulls harder toward the track record, up to the shrinkage cap",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "never pushes confidence outside [0, 1]",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists the case, court run, three opinions, and dissent report",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "requires evidence for manual cases and refuses to refresh them",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "runs the full mock court and preserves the risk judge dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns an incomplete report when one model judge fails",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "post-trade outcomes feed back into a judge's confidence on the next ruling",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "agent identity issues one-time keys and protects authenticated routes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "rotated keys are invalidated and case data is isolated by agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists strategy versions, impressions, and restorable checkpoints per agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "claims and completes an addressable durable court job",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "job API deduplicates submissions and exposes completed progress to its owner",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "retrieves only relevant owner-scoped completed rulings as precedents",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "creates a Claude provider without making a network request",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "refuses to start Claude mode without an API key",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "records the losing judge as dissent in a 2-1 decision",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns inconclusive when no side has two votes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns incomplete when a judge times out",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "invalidates a report when a judge cites unknown evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "test suite",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        }
+      ],
+      "testsPassed": 30,
+      "durationMs": 13203
+    },
+    {
+      "sha": "4f40b0ce8f94c054182a0d9787351f32bab41f25",
+      "checks": [
+        {
+          "name": "typecheck",
+          "kind": "script",
+          "runs": 1,
+          "failures": 1,
+          "outcome": "fail",
+          "detail": "src/app.ts(115,125): error TS2345: Argument of type '{ windowMs?: number | undefined; maxRequests?: number | undefined; now?: (() => number) | undefined; } | undefined' is not assignable to parameter of type '{ windowMs?: number; maxRequests?: number; now?: () => number; } | undefined'.\n  Type '{ windowMs?: number | undefined; maxRequests?: number | undefined; now?: (() => number) | undefined; }' is not assignable to type '{ windowMs?: number; maxRequests?: number; now?: () => number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.\n    Types of property 'windowMs' are incompatible.\n      Type 'number | undefined' is not assignable to type 'number'.\n        Type 'undefined' is not assignable to type 'number'."
+        },
+        {
+          "name": "limits repeated anonymous requests from the same address",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "tracks anonymous addresses independently",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "resets once the window elapses",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "never limits requests carrying an agent bearer key",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "health and metadata endpoints expose the court topology",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "MCP endpoint exposes Cerebra tools",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint returns Analyst, Challenger, votes, and dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "court-run endpoint rejects cases without evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "collects ticker, orderbook, and candle evidence through the Bitget SDK contract",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "surfaces a failed Bitget safe invocation",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "leaves confidence untouched when there is no calibration record",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "leaves confidence untouched below the resolved-outcome threshold",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "leaves confidence untouched when nothing has resolved yet",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "shrinks confidence toward a poor track record once enough outcomes resolved",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "pulls confidence upward toward a strong track record",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "more resolved history pulls harder toward the track record, up to the shrinkage cap",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "never pushes confidence outside [0, 1]",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists the case, court run, three opinions, and dissent report",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "requires evidence for manual cases and refuses to refresh them",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "runs the full mock court and preserves the risk judge dissent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns an incomplete report when one model judge fails",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "post-trade outcomes feed back into a judge's confidence on the next ruling",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "agent identity issues one-time keys and protects authenticated routes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "rotated keys are invalidated and case data is isolated by agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "persists strategy versions, impressions, and restorable checkpoints per agent",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "claims and completes an addressable durable court job",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "job API deduplicates submissions and exposes completed progress to its owner",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "retrieves only relevant owner-scoped completed rulings as precedents",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "creates a Claude provider without making a network request",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "refuses to start Claude mode without an API key",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "records the losing judge as dissent in a 2-1 decision",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns inconclusive when no side has two votes",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "returns incomplete when a judge times out",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "invalidates a report when a judge cites unknown evidence",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        },
+        {
+          "name": "test suite",
+          "kind": "test",
+          "runs": 2,
+          "failures": 0,
+          "outcome": "pass"
+        }
+      ],
+      "testsPassed": 34,
+      "durationMs": 15265
+    }
+  ],
+  "findings": [
+    {
+      "id": "T1",
+      "kind": "regression",
+      "culprit": "4f40b0ce8f94c054182a0d9787351f32bab41f25",
+      "check": "typecheck",
+      "failures": 1,
+      "runs": 4,
+      "detail": "src/app.ts(115,125): error TS2345: Argument of type '{ windowMs?: number | undefined; maxRequests?: number | undefined; now?: (() => number) | undefined; } | undefined' is not assignable to parameter of type '{ windowMs?: number; maxRequests?: number; now?: () => number; } | undefined'.\n  Type '{ windowMs?: number | undefined; maxRequests?: number | undefined; now?: (() => number) | undefined; }' is not assignable to type '{ windowMs?: number; maxRequests?: number; now?: () => number; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.\n    Types of property 'windowMs' are incompatible.\n      Type 'number | undefined' is not assignable to type 'number'.\n        Type 'undefined' is not assignable to type 'number'."
+    }
+  ],
+  "fixes": [
+    {
+      "findingId": "T1",
+      "attempt": 1,
+      "branch": "custos/fix-4f40b0c-t1",
+      "author": "Tirion",
+      "explanation": "Work order: fix TS2345 in the anonymous rate limit options (exactOptionalPropertyTypes).\n\nRoot cause: In src/app.ts, `buildApp` declares `anonymousRateLimit` with explicit `| undefined` on each property. `createAnonymousRateLimit` in src/security/anonymous-rate-limit.ts declares its options as `{ windowMs?: number; maxRequests?: number; now?: () => number }`. With exactOptionalPropertyTypes on, `number | undefined` is not assignable to an optional `number`. This is why app.ts line 115 fails.\n\nFile to change: src/security/anonymous-rate-limit.ts only.\n\nSmallest correct change: in the options parameter type of `createAnonymousRateLimit`, add `| undefined` to each property, giving `windowMs?: number | undefined`, `maxRequests?: number | undefined` and `now?: (() => number) | undefined`. This matches the repo's existing convention (see CaseRouteOptions). The `??` defaults already handle undefined, so no logic changes.\n\nDo not edit tsconfig or cast. Then run typecheck and the anonymous-rate-limit tests.",
+      "diff": "diff --git a/src/security/anonymous-rate-limit.ts b/src/security/anonymous-rate-limit.ts\nindex 5a16985..33bdfca 100644\n--- a/src/security/anonymous-rate-limit.ts\n+++ b/src/security/anonymous-rate-limit.ts\n@@ -19,9 +19,9 @@ function clientKey(request: FastifyRequest): string {\n }\n \n export function createAnonymousRateLimit(options: {\n-  windowMs?: number;\n-  maxRequests?: number;\n-  now?: () => number;\n+  windowMs?: number | undefined;\n+  maxRequests?: number | undefined;\n+  now?: (() => number) | undefined;\n } = {}) {\n   const windowMs = options.windowMs ?? WINDOW_MS;\n   const maxRequests = options.maxRequests ?? MAX_REQUESTS_PER_WINDOW;",
+      "verdict": "verified",
+      "reasons": [],
+      "reruns": 5,
+      "stamps": [
+        {
+          "by": "Checks",
+          "verdict": "approved",
+          "note": "\"typecheck\" passes in 5 reruns, and 34 tests passed",
+          "at": "2026-12-23T16:38:24.074Z"
+        },
+        {
+          "by": "Tirion",
+          "verdict": "approved",
+          "note": "Widening the callee's option type aligns it with the caller's declared `anonymousRateLimit` option shape without hiding any error or altering runtime behavior.",
+          "at": "2026-12-23T16:38:36.003Z"
+        },
+        {
+          "by": "Reviewer",
+          "verdict": "approved",
+          "note": "The error comes from `exactOptionalPropertyTypes` rejecting an explicit `undefined` passed to optional properties. The patch widens the parameter type to accept `undefined`, and the body already handles it with `??` defaults. This fixes the root cause at the declaration without casts or suppressions, and runtime behaviour is unchanged.",
+          "at": "2026-12-23T16:38:38.802Z"
+        }
+      ]
+    }
+  ],
+  "brief": "Highest risk is 6604827: it changes how judge confidence is calibrated from resolved outcomes across both providers, the court run, and case execution, so a flaw could skew verdicts everywhere, though it does have tests. Next is 4f40b0c, which touches app.ts and route registration for anonymous rate limiting; a mistake there could leave the door open to abuse or block legitimate users. c6a9db1 adds a new proxy API route (`app/api/cerebra/[...path]/route.ts`) in a duplicated frontend with no tests shown, and 7851982 is lower risk, being mostly UI changes.",
+  "endedAt": "2026-12-23T16:38:38.967Z"
+}

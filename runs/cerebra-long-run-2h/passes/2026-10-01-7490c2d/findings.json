@@ -1,0 +1,11 @@
+[
+  {
+    "id": "T1",
+    "kind": "regression",
+    "culprit": "b66d8c1fbb8be9d6a3aac768c5d20873a29d2eaa",
+    "check": "test\\app.test.ts",
+    "failures": 1,
+    "runs": 1,
+    "detail": " record (precedents and calibration) before handing off to the Analyst (75.4795ms)\n✔ survives a failed precedent lookup instead of failing the whole run (5.0652ms)\n✔ survives a failed calibration lookup instead of failing the whole run (5.0374ms)\n✔ anonymous runs learn from the court-wide record once outcomes resolve (3.2995ms)\n✔ post-trade outcomes feed back into a judge's confidence on the next ruling (567.9875ms)\n✔ agent identity issues one-time keys and protects authenticated routes (515.3583ms)\n✔ rotated keys are invalidated and case data is isolated by agent (110.0282ms)\n✔ persists strategy versions, impressions, and restorable checkpoints per agent (539.9231ms)\n✔ claims and completes an addressable durable court job (59.6381ms)\n✔ job API deduplicates submissions and exposes completed progress to its owner (80.0147ms)\n✔ retrieves only relevant owner-scoped completed rulings as precedents (93.0116ms)\n✔ creates a Claude provider without making a network request (6.856ms)\n✔ refuses to start Claude mode without an API key (0.921ms)\n✔ records the losing judge as dissent in a 2-1 decision (15.5989ms)\n✔ returns inconclusive when no side has two votes (0.6134ms)\n✔ returns incomplete when a judge times out (1.5065ms)\n✔ invalidates a report when a judge cites unknown evidence (0.5789ms)\nℹ tests 62\nℹ suites 0\nℹ pass 61\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 9286.1923\n\n✖ failing tests:\n\ntest at test\\app.test.ts:1:1\n✖ test\\app.test.ts (3026.1545ms)\n  'test failed'"
+  }
+]

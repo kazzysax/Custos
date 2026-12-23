@@ -1,0 +1,563 @@
+{
+  "id": "workflow_checkpoint_4e380038-c620-4d49-baa9-41815995b935",
+  "phase": "finished",
+  "superstep": 10,
+  "createdAt": "2026-12-23T16:38:38.983Z",
+  "completedNodeIds": [
+    "input",
+    "scout",
+    "qa_baseline",
+    "qa_660482719706",
+    "qa_78519825ecd3",
+    "qa_c6a9db1638f0",
+    "qa_4f40b0ce8f94",
+    "detective",
+    "repair",
+    "scribe",
+    "done"
+  ],
+  "scheduledNodeIds": [
+    "input",
+    "scout",
+    "qa_baseline",
+    "qa_660482719706",
+    "qa_78519825ecd3",
+    "qa_c6a9db1638f0",
+    "qa_4f40b0ce8f94",
+    "detective",
+    "repair",
+    "scribe",
+    "done"
+  ],
+  "matchedEdgeIds": [
+    "input-scout",
+    "scout-qa-baseline",
+    "qa-baseline-qa-660482719706",
+    "qa-660482719706-qa-78519825ecd3",
+    "qa-78519825ecd3-qa-c6a9db1638f0",
+    "qa-c6a9db1638f0-qa-4f40b0ce8f94",
+    "qa-4f40b0ce8f94-detective",
+    "detective-repair",
+    "repair-scribe",
+    "scribe-done"
+  ],
+  "nextNodeIds": [],
+  "state": {
+    "input": "2026-09-22-4f40b0c",
+    "nodes": {
+      "input": "2026-09-22-4f40b0c",
+      "scout": {
+        "id": "tool_call_b43f4008-75ac-463e-a6bd-a0dc242aa2f1",
+        "name": "scout",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 8251
+        }
+      },
+      "qa_baseline": {
+        "id": "tool_call_497c55bd-d927-43f9-9160-833e50163524",
+        "name": "qa_baseline",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 10583
+        }
+      },
+      "qa_660482719706": {
+        "id": "tool_call_78202b20-f3ef-4c01-b7c3-3f0c5ad4b73d",
+        "name": "qa_660482719706",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 13172
+        }
+      },
+      "qa_78519825ecd3": {
+        "id": "tool_call_785d2753-4567-4740-bd4e-84e6e919cd68",
+        "name": "qa_78519825ecd3",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 13592
+        }
+      },
+      "qa_c6a9db1638f0": {
+        "id": "tool_call_37d87580-9576-4d5e-98a5-13d060bcbe9d",
+        "name": "qa_c6a9db1638f0",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 13454
+        }
+      },
+      "qa_4f40b0ce8f94": {
+        "id": "tool_call_77a29115-1cad-40d9-ba56-31f2dc0968da",
+        "name": "qa_4f40b0ce8f94",
+        "ok": true,
+        "content": {
+          "ok": false
+        },
+        "metadata": {
+          "durationMs": 15487
+        }
+      },
+      "detective": {
+        "id": "tool_call_2abc5bf4-d7a4-4316-b643-477484bceb9c",
+        "name": "detective",
+        "ok": true,
+        "content": {
+          "ok": false
+        },
+        "metadata": {
+          "durationMs": 8
+        }
+      },
+      "repair": {
+        "id": "tool_call_74585d3b-d94f-4b52-bdc8-bd099dd178e0",
+        "name": "repair",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 101801
+        }
+      },
+      "scribe": {
+        "id": "tool_call_abb8b350-9cba-4f18-8609-c93529906ab5",
+        "name": "scribe",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 9
+        }
+      },
+      "done": {
+        "id": "tool_call_abb8b350-9cba-4f18-8609-c93529906ab5",
+        "name": "scribe",
+        "ok": true,
+        "content": {
+          "ok": true
+        },
+        "metadata": {
+          "durationMs": 9
+        }
+      }
+    },
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-23T16:35:42.573Z",
+        "endedAt": "2026-12-23T16:35:42.573Z",
+        "input": "2026-09-22-4f40b0c",
+        "output": "2026-09-22-4f40b0c"
+      },
+      {
+        "nodeId": "scout",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 1,
+        "startedAt": "2026-12-23T16:35:42.577Z",
+        "endedAt": "2026-12-23T16:35:50.828Z",
+        "input": "2026-09-22-4f40b0c",
+        "output": {
+          "id": "tool_call_b43f4008-75ac-463e-a6bd-a0dc242aa2f1",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 8251
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_b43f4008-75ac-463e-a6bd-a0dc242aa2f1",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 8251
+          }
+        }
+      },
+      {
+        "nodeId": "qa_baseline",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 2,
+        "startedAt": "2026-12-23T16:35:50.834Z",
+        "endedAt": "2026-12-23T16:36:01.417Z",
+        "input": {
+          "id": "tool_call_b43f4008-75ac-463e-a6bd-a0dc242aa2f1",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 8251
+          }
+        },
+        "output": {
+          "id": "tool_call_497c55bd-d927-43f9-9160-833e50163524",
+          "name": "qa_baseline",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 10583
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_497c55bd-d927-43f9-9160-833e50163524",
+          "name": "qa_baseline",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 10583
+          }
+        }
+      },
+      {
+        "nodeId": "qa_660482719706",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 3,
+        "startedAt": "2026-12-23T16:36:01.420Z",
+        "endedAt": "2026-12-23T16:36:14.592Z",
+        "input": {
+          "id": "tool_call_497c55bd-d927-43f9-9160-833e50163524",
+          "name": "qa_baseline",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 10583
+          }
+        },
+        "output": {
+          "id": "tool_call_78202b20-f3ef-4c01-b7c3-3f0c5ad4b73d",
+          "name": "qa_660482719706",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 13172
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_78202b20-f3ef-4c01-b7c3-3f0c5ad4b73d",
+          "name": "qa_660482719706",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 13172
+          }
+        }
+      },
+      {
+        "nodeId": "qa_78519825ecd3",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 4,
+        "startedAt": "2026-12-23T16:36:14.597Z",
+        "endedAt": "2026-12-23T16:36:28.189Z",
+        "input": {
+          "id": "tool_call_78202b20-f3ef-4c01-b7c3-3f0c5ad4b73d",
+          "name": "qa_660482719706",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 13172
+          }
+        },
+        "output": {
+          "id": "tool_call_785d2753-4567-4740-bd4e-84e6e919cd68",
+          "name": "qa_78519825ecd3",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 13592
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_785d2753-4567-4740-bd4e-84e6e919cd68",
+          "name": "qa_78519825ecd3",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 13592
+          }
+        }
+      },
+      {
+        "nodeId": "qa_c6a9db1638f0",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 5,
+        "startedAt": "2026-12-23T16:36:28.197Z",
+        "endedAt": "2026-12-23T16:36:41.652Z",
+        "input": {
+          "id": "tool_call_785d2753-4567-4740-bd4e-84e6e919cd68",
+          "name": "qa_78519825ecd3",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 13592
+          }
+        },
+        "output": {
+          "id": "tool_call_37d87580-9576-4d5e-98a5-13d060bcbe9d",
+          "name": "qa_c6a9db1638f0",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 13454
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_37d87580-9576-4d5e-98a5-13d060bcbe9d",
+          "name": "qa_c6a9db1638f0",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 13454
+          }
+        }
+      },
+      {
+        "nodeId": "qa_4f40b0ce8f94",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 6,
+        "startedAt": "2026-12-23T16:36:41.656Z",
+        "endedAt": "2026-12-23T16:36:57.143Z",
+        "input": {
+          "id": "tool_call_37d87580-9576-4d5e-98a5-13d060bcbe9d",
+          "name": "qa_c6a9db1638f0",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 13454
+          }
+        },
+        "output": {
+          "id": "tool_call_77a29115-1cad-40d9-ba56-31f2dc0968da",
+          "name": "qa_4f40b0ce8f94",
+          "ok": true,
+          "content": {
+            "ok": false
+          },
+          "metadata": {
+            "durationMs": 15487
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_77a29115-1cad-40d9-ba56-31f2dc0968da",
+          "name": "qa_4f40b0ce8f94",
+          "ok": true,
+          "content": {
+            "ok": false
+          },
+          "metadata": {
+            "durationMs": 15487
+          }
+        }
+      },
+      {
+        "nodeId": "detective",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 7,
+        "startedAt": "2026-12-23T16:36:57.146Z",
+        "endedAt": "2026-12-23T16:36:57.154Z",
+        "input": {
+          "id": "tool_call_77a29115-1cad-40d9-ba56-31f2dc0968da",
+          "name": "qa_4f40b0ce8f94",
+          "ok": true,
+          "content": {
+            "ok": false
+          },
+          "metadata": {
+            "durationMs": 15487
+          }
+        },
+        "output": {
+          "id": "tool_call_2abc5bf4-d7a4-4316-b643-477484bceb9c",
+          "name": "detective",
+          "ok": true,
+          "content": {
+            "ok": false
+          },
+          "metadata": {
+            "durationMs": 8
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_2abc5bf4-d7a4-4316-b643-477484bceb9c",
+          "name": "detective",
+          "ok": true,
+          "content": {
+            "ok": false
+          },
+          "metadata": {
+            "durationMs": 8
+          }
+        }
+      },
+      {
+        "nodeId": "repair",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 8,
+        "startedAt": "2026-12-23T16:36:57.157Z",
+        "endedAt": "2026-12-23T16:38:38.958Z",
+        "input": {
+          "id": "tool_call_2abc5bf4-d7a4-4316-b643-477484bceb9c",
+          "name": "detective",
+          "ok": true,
+          "content": {
+            "ok": false
+          },
+          "metadata": {
+            "durationMs": 8
+          }
+        },
+        "output": {
+          "id": "tool_call_74585d3b-d94f-4b52-bdc8-bd099dd178e0",
+          "name": "repair",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 101801
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_74585d3b-d94f-4b52-bdc8-bd099dd178e0",
+          "name": "repair",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 101801
+          }
+        }
+      },
+      {
+        "nodeId": "scribe",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 9,
+        "startedAt": "2026-12-23T16:38:38.963Z",
+        "endedAt": "2026-12-23T16:38:38.973Z",
+        "input": {
+          "id": "tool_call_74585d3b-d94f-4b52-bdc8-bd099dd178e0",
+          "name": "repair",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 101801
+          }
+        },
+        "output": {
+          "id": "tool_call_abb8b350-9cba-4f18-8609-c93529906ab5",
+          "name": "scribe",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 9
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_abb8b350-9cba-4f18-8609-c93529906ab5",
+          "name": "scribe",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 9
+          }
+        }
+      },
+      {
+        "nodeId": "done",
+        "kind": "output",
+        "status": "succeeded",
+        "superstep": 10,
+        "startedAt": "2026-12-23T16:38:38.977Z",
+        "endedAt": "2026-12-23T16:38:38.978Z",
+        "input": {
+          "id": "tool_call_abb8b350-9cba-4f18-8609-c93529906ab5",
+          "name": "scribe",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 9
+          }
+        },
+        "output": {
+          "id": "tool_call_abb8b350-9cba-4f18-8609-c93529906ab5",
+          "name": "scribe",
+          "ok": true,
+          "content": {
+            "ok": true
+          },
+          "metadata": {
+            "durationMs": 9
+          }
+        }
+      }
+    ]
+  },
+  "graphFingerprint": "f192b39796b8b4f5d2961f37d7b54adacb0dee1ad433b7e772ee2690f0590cf8"
+}

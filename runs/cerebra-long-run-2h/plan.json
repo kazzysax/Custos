@@ -1,0 +1,89 @@
+{
+  "name": "long-run",
+  "source": "https://github.com/kazzysax/CEREBRA",
+  "hours": 2.1,
+  "intervalMinutes": 10,
+  "replay": true,
+  "cuts": [
+    "4f40b0c"
+  ],
+  "reruns": 2,
+  "verifyRuns": 5,
+  "maxAttempts": 2,
+  "private": false,
+  "startedAt": "2026-12-23T16:05:40.702Z",
+  "endsAt": "2026-12-23T18:11:40.702Z",
+  "head": "6ed7f17acd6df8a619ce614ba04d728040c40724",
+  "windows": [
+    {
+      "id": "2026-09-17-c912840",
+      "base": "e582ab9becc5e247c78d7b2c8b166923003ea152",
+      "head": "c912840c6b6f6e1723d42e63a3a8ffd04f2b578a",
+      "label": "2026-09-17",
+      "mode": "replay"
+    },
+    {
+      "id": "2026-09-18-0c9c79a",
+      "base": "c912840c6b6f6e1723d42e63a3a8ffd04f2b578a",
+      "head": "0c9c79adfe11cc5242cc3756c029103d7660a151",
+      "label": "2026-09-18",
+      "mode": "replay"
+    },
+    {
+      "id": "2026-09-20-8c94634",
+      "base": "0c9c79adfe11cc5242cc3756c029103d7660a151",
+      "head": "8c94634a91d30fe918cfe25c2072728ae5bd6fa7",
+      "label": "2026-09-20",
+      "mode": "replay"
+    },
+    {
+      "id": "2026-09-22-4f40b0c",
+      "base": "8c94634a91d30fe918cfe25c2072728ae5bd6fa7",
+      "head": "4f40b0ce8f94c054182a0d9787351f32bab41f25",
+      "label": "2026-09-22, clocked in at 12:18",
+      "mode": "replay"
+    },
+    {
+      "id": "2026-09-22-b7e4d7d",
+      "base": "4f40b0ce8f94c054182a0d9787351f32bab41f25",
+      "head": "b7e4d7ddf728ff76426b19b0d38d9df694394b0f",
+      "label": "2026-09-22",
+      "mode": "replay"
+    },
+    {
+      "id": "2026-09-29-848dfb4",
+      "base": "b7e4d7ddf728ff76426b19b0d38d9df694394b0f",
+      "head": "848dfb42d8eb91cd1e3bb18523ae4fd2e82d3805",
+      "label": "2026-09-29",
+      "mode": "replay"
+    },
+    {
+      "id": "2026-10-01-7490c2d",
+      "base": "848dfb42d8eb91cd1e3bb18523ae4fd2e82d3805",
+      "head": "7490c2d840c862e28ef875661d95a6f23cabf811",
+      "label": "2026-10-01",
+      "mode": "replay"
+    },
+    {
+      "id": "2026-10-03-6faeb4a",
+      "base": "7490c2d840c862e28ef875661d95a6f23cabf811",
+      "head": "6faeb4a94ec3d7b162a5085885f6e2f0713c7b16",
+      "label": "2026-10-03",
+      "mode": "replay"
+    },
+    {
+      "id": "2026-10-04-fd5a09b",
+      "base": "6faeb4a94ec3d7b162a5085885f6e2f0713c7b16",
+      "head": "fd5a09b8acd514339e0d36b5ae83364f088089d9",
+      "label": "2026-10-04",
+      "mode": "replay"
+    },
+    {
+      "id": "2026-10-23-6ed7f17",
+      "base": "fd5a09b8acd514339e0d36b5ae83364f088089d9",
+      "head": "6ed7f17acd6df8a619ce614ba04d728040c40724",
+      "label": "2026-10-23",
+      "mode": "replay"
+    }
+  ]
+}

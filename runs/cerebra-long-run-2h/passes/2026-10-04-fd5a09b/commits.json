@@ -1,0 +1,35 @@
+[
+  {
+    "sha": "db8b5077524d87ece013034a1ffaf769ce91ac25",
+    "short": "db8b507",
+    "author": "KAZZYSAX",
+    "date": "2026-10-04T00:14:35+01:00",
+    "subject": "Stop the court drifting toward counter-trend shorts",
+    "files": [
+      "src/agents/llm-court.ts",
+      "src/court/doctrine.ts",
+      "src/court/risk-check.ts",
+      "src/evidence/market-features.ts",
+      "src/ledger/service.ts",
+      "test/audit-fixes.test.ts",
+      "test/public-ledger.test.ts"
+    ]
+  },
+  {
+    "sha": "fd5a09b8acd514339e0d36b5ae83364f088089d9",
+    "short": "fd5a09b",
+    "author": "KAZZYSAX",
+    "date": "2026-10-04T00:21:56+01:00",
+    "subject": "Label drift-based results as drift, not as stop or target hits",
+    "files": [
+      "frontend-railway/components/public-record.tsx",
+      "frontend-railway/lib/cerebra.ts",
+      "frontend/components/public-record.tsx",
+      "frontend/lib/cerebra.ts",
+      "src/ledger/contracts.ts",
+      "src/ledger/score.ts",
+      "src/ledger/service.ts",
+      "test/public-ledger.test.ts"
+    ]
+  }
+]

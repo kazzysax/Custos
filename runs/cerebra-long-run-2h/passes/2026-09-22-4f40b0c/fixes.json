@@ -1,0 +1,33 @@
+[
+  {
+    "findingId": "T1",
+    "attempt": 1,
+    "branch": "custos/fix-4f40b0c-t1",
+    "author": "Tirion",
+    "explanation": "Work order: fix TS2345 in the anonymous rate limit options (exactOptionalPropertyTypes).\n\nRoot cause: In src/app.ts, `buildApp` declares `anonymousRateLimit` with explicit `| undefined` on each property. `createAnonymousRateLimit` in src/security/anonymous-rate-limit.ts declares its options as `{ windowMs?: number; maxRequests?: number; now?: () => number }`. With exactOptionalPropertyTypes on, `number | undefined` is not assignable to an optional `number`. This is why app.ts line 115 fails.\n\nFile to change: src/security/anonymous-rate-limit.ts only.\n\nSmallest correct change: in the options parameter type of `createAnonymousRateLimit`, add `| undefined` to each property, giving `windowMs?: number | undefined`, `maxRequests?: number | undefined` and `now?: (() => number) | undefined`. This matches the repo's existing convention (see CaseRouteOptions). The `??` defaults already handle undefined, so no logic changes.\n\nDo not edit tsconfig or cast. Then run typecheck and the anonymous-rate-limit tests.",
+    "diff": "diff --git a/src/security/anonymous-rate-limit.ts b/src/security/anonymous-rate-limit.ts\nindex 5a16985..33bdfca 100644\n--- a/src/security/anonymous-rate-limit.ts\n+++ b/src/security/anonymous-rate-limit.ts\n@@ -19,9 +19,9 @@ function clientKey(request: FastifyRequest): string {\n }\n \n export function createAnonymousRateLimit(options: {\n-  windowMs?: number;\n-  maxRequests?: number;\n-  now?: () => number;\n+  windowMs?: number | undefined;\n+  maxRequests?: number | undefined;\n+  now?: (() => number) | undefined;\n } = {}) {\n   const windowMs = options.windowMs ?? WINDOW_MS;\n   const maxRequests = options.maxRequests ?? MAX_REQUESTS_PER_WINDOW;",
+    "verdict": "verified",
+    "reasons": [],
+    "reruns": 5,
+    "stamps": [
+      {
+        "by": "Checks",
+        "verdict": "approved",
+        "note": "\"typecheck\" passes in 5 reruns, and 34 tests passed",
+        "at": "2026-12-23T16:38:24.074Z"
+      },
+      {
+        "by": "Tirion",
+        "verdict": "approved",
+        "note": "Widening the callee's option type aligns it with the caller's declared `anonymousRateLimit` option shape without hiding any error or altering runtime behavior.",
+        "at": "2026-12-23T16:38:36.003Z"
+      },
+      {
+        "by": "Reviewer",
+        "verdict": "approved",
+        "note": "The error comes from `exactOptionalPropertyTypes` rejecting an explicit `undefined` passed to optional properties. The patch widens the parameter type to accept `undefined`, and the body already handles it with `??` defaults. This fixes the root cause at the declaration without casts or suppressions, and runtime behaviour is unchanged.",
+        "at": "2026-12-23T16:38:38.802Z"
+      }
+    ]
+  }
+]

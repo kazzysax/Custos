@@ -1,0 +1,37 @@
+[
+  {
+    "sha": "6faeb4a94ec3d7b162a5085885f6e2f0713c7b16",
+    "short": "6faeb4a",
+    "author": "KAZZYSAX",
+    "date": "2026-10-03T23:59:43+01:00",
+    "subject": "Add a verifiable public record of court rulings",
+    "files": [
+      "frontend-railway/app/page.tsx",
+      "frontend-railway/app/record/page.tsx",
+      "frontend-railway/app/record/record-view.tsx",
+      "frontend-railway/components/public-record.css",
+      "frontend-railway/components/public-record.tsx",
+      "frontend-railway/lib/cerebra.ts",
+      "frontend/app/page.tsx",
+      "frontend/app/record/page.tsx",
+      "frontend/app/record/record-view.tsx",
+      "frontend/components/public-record.css",
+      "frontend/components/public-record.tsx",
+      "frontend/lib/cerebra.ts",
+      "migrations/007_public_ledger.sql",
+      "src/app.ts",
+      "src/config.ts",
+      "src/index.ts",
+      "src/ledger/contracts.ts",
+      "src/ledger/hash.ts",
+      "src/ledger/memory-repository.ts",
+      "src/ledger/postgres-repository.ts",
+      "src/ledger/register-routes.ts",
+      "src/ledger/repository-factory.ts",
+      "src/ledger/scheduler.ts",
+      "src/ledger/score.ts",
+      "src/ledger/service.ts",
+      "test/public-ledger.test.ts"
+    ]
+  }
+]
