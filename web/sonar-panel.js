@@ -126,7 +126,7 @@ function openIssuesView() {
   card.append(element("h3", "", "Open issues"));
   const list = element("ul", "finding-list");
   for (const issue of OPEN_ISSUES) {
-    const where = issue.line === undefined ? issue.file : `${issue.file}:${issue.line}`;
+    const where = `${issue.file}:${issue.line}`;
     const line = element("li");
     const head = element("div", "issue-head");
     head.append(

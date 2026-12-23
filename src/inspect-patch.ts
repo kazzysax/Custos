@@ -110,9 +110,13 @@ export function sonarGate(options: SonarGateOptions): SonarGate {
 
 /** Finds the last `VERDICT: APPROVE` or `VERDICT: REJECT` line and the reason after it. */
 export function parseVerdict(output: string): { approve: boolean; reason: string } | undefined {
-  const found = [...output.matchAll(/^\s*VERDICT:\s*(APPROVE|REJECT)\b[:.\s-]*(.*)$/gm)].at(-1);
+  // Line by line, so no single pattern has to backtrack across the whole output.
+  const found = output.split("\n").flatMap((line) => {
+    const match = /^\s*VERDICT:\s*(APPROVE|REJECT)\b(.*)$/.exec(line);
+    return match ? [match] : [];
+  }).at(-1);
   if (!found?.[1]) return undefined;
-  return { approve: found[1] === "APPROVE", reason: (found[2] ?? "").trim().slice(0, 400) };
+  return { approve: found[1] === "APPROVE", reason: (found[2] ?? "").replace(/^[\s:.-]+/, "").trim().slice(0, 400) };
 }
 
 /** A second Tirion session, in read-only mode and with no memory of the one that wrote the patch. */
