@@ -4,7 +4,8 @@ import { describeFinding } from "./crew.ts";
 import type { Repo } from "./git.ts";
 import type { Ledger } from "./ledger.ts";
 import { run } from "./proc.ts";
-import type { Commit, CommitHealth, Finding, FixAttempt } from "./types.ts";
+import type { Inspector, SonarGate } from "./inspect-patch.ts";
+import type { Commit, CommitHealth, Finding, FixAttempt, Stamp } from "./types.ts";
 
 export interface PatchResult {
   readonly ok: boolean;
@@ -84,7 +85,17 @@ export interface RepairContext {
   readonly commits: readonly Commit[];
   readonly verifyRuns: number;
   readonly maxAttempts: number;
+  /** Optional checkers. One that is not set up adds no stamp, so a report never claims a check that did not happen. */
+  readonly sonar?: SonarGate;
+  readonly inspector?: Inspector;
 }
+
+export interface Review {
+  readonly reasons: string[];
+  readonly stamps: Stamp[];
+}
+
+const stampOf = (by: Stamp["by"], verdict: Stamp["verdict"], note: string): Stamp => ({ by, verdict, note, at: new Date().toISOString() });
 
 /** Engineer proposes, Reviewer disposes. A rejected patch goes back with the reasons until attempts run out. */
 export async function repair(finding: Finding, context: RepairContext): Promise<FixAttempt[]> {
@@ -112,12 +123,17 @@ export async function repair(finding: Finding, context: RepairContext): Promise<
       files,
       summary: patch.summary,
     });
-    const reasons = patch.ok ? await review(finding, diff, files, context) : [`${patch.author} failed: ${patch.summary}`];
+    const { reasons, stamps } = patch.ok
+      ? await review(finding, diff, files, context)
+      : { reasons: [`${patch.author} failed: ${patch.summary}`], stamps: [stampOf("Checks", "refused", `${patch.author} could not make the change`)] };
     const verdict = reasons.length === 0 ? "verified" : "rejected";
     attempts.push({
       findingId: finding.id, attempt, branch, author: patch.author, explanation: order.live ? order.text : patch.summary,
-      diff, verdict, reasons, reruns: context.verifyRuns,
+      diff, verdict, reasons, reruns: context.verifyRuns, stamps,
     });
+    for (const stamp of stamps) {
+      ledger.log("reviewer", pass, "stamp", `${finding.id}: ${stamp.by} ${stamp.verdict}. ${stamp.note}`, { finding: finding.id, by: stamp.by, verdict: stamp.verdict });
+    }
     if (verdict === "verified") {
       await repo.git("commit", "--quiet", "--no-verify", "-m", `fix: repair ${finding.check} broken by ${culprit?.short ?? "an earlier commit"}`);
       ledger.log("reviewer", pass, "verified", `${finding.id}: verified, waiting on ${branch}`, { finding: finding.id, branch });
@@ -130,22 +146,50 @@ export async function repair(finding: Finding, context: RepairContext): Promise<
   return attempts;
 }
 
-async function review(finding: Finding, diff: string, files: readonly string[], context: RepairContext): Promise<string[]> {
+/** Four checkers in a fixed order, stopping at the first refusal. Every one gets a stamp saying what it did. */
+async function review(finding: Finding, diff: string, files: readonly string[], context: RepairContext): Promise<Review> {
+  const stamps: Stamp[] = [];
+  const names: Array<Stamp["by"]> = ["Checks", ...(context.sonar ? (["SonarQube"] as const) : []), ...(context.inspector ? (["Tirion"] as const) : []), "Reviewer"];
+  const finish = (reasons: string[]): Review => {
+    for (const by of names.slice(stamps.length)) stamps.push(stampOf(by, "not reached", "An earlier checker sent the patch back"));
+    return { reasons, stamps };
+  };
+  const decide = (by: Stamp["by"], reasons: string[], approved: string): string[] | undefined => {
+    stamps.push(stampOf(by, reasons.length === 0 ? "approved" : "refused", reasons.length === 0 ? approved : reasons.join(" ")));
+    return reasons.length === 0 ? undefined : reasons;
+  };
+
   const screened = screenPatch(files, diff);
-  if (screened.length > 0) return screened;
-  context.ledger.log("reviewer", context.pass, "retest", `${finding.id}: retesting the patch ${context.verifyRuns} times`, {
-    finding: finding.id,
-  });
+  if (screened.length > 0) return finish(decide("Checks", screened, "") ?? []);
+  context.ledger.log("reviewer", context.pass, "retest", `${finding.id}: retesting the patch ${context.verifyRuns} times`, { finding: finding.id });
   const health = await inspect(context.repo.dir, "patched", context.verifyRuns);
   const broken = compareHealth(context.headHealth, health, finding.check);
-  if (broken.length > 0) return broken;
+  const checkNote = `"${finding.check}" passes in ${context.verifyRuns} reruns, and ${health.testsPassed} tests passed`;
+  const checks = decide("Checks", broken, checkNote);
+  if (checks) return finish(checks);
+
+  if (context.sonar) {
+    const answer = await context.sonar(context.repo.dir, context.head, finding.id);
+    const refused = decide("SonarQube", answer.reasons, answer.note);
+    if (refused) return finish(refused);
+  }
+  if (context.inspector) {
+    const answer = await context.inspector(context.repo.dir, `${finding.check}\n${finding.detail}`, diff);
+    const refused = decide("Tirion", answer.reasons, answer.note);
+    if (refused) return finish(refused);
+  }
+  // The checkers run on the staged files. If anything moved, what they approved is not what would be merged.
+  if ((await context.repo.diff()) !== diff) return finish(decide("Reviewer", ["The patch changed while it was being checked."], "") ?? []);
+
   const opinion = await context.crew.ask("reviewer", `Problem: ${finding.check}\n${finding.detail}\n\nPatch:\n${diff.slice(0, 14_000)}`);
   // No independent opinion means no approval: the checks alone are not enough to verify a fix.
-  if (!opinion.live) return ["The Reviewer could not be reached, so nobody independent approved the patch."];
+  if (!opinion.live) return finish(decide("Reviewer", ["The Reviewer could not be reached, so nobody independent approved the patch."], "") ?? []);
   const [first = "", ...rest] = opinion.text.split("\n");
+  const reason = rest.join(" ").trim();
   if (first.trim() === "APPROVE") {
-    context.ledger.log("reviewer", context.pass, "opinion", `${finding.id}: ${rest.join(" ").trim()}`, { finding: finding.id });
-    return [];
+    context.ledger.log("reviewer", context.pass, "opinion", `${finding.id}: ${reason}`, { finding: finding.id });
+    decide("Reviewer", [], reason || "Fixes the root cause");
+    return { reasons: [], stamps };
   }
-  return [rest.join(" ").trim() || opinion.text];
+  return finish(decide("Reviewer", [reason || opinion.text], "") ?? []);
 }

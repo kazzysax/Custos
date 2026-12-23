@@ -1,3 +1,4 @@
+import type { Inspector, SonarGate } from "./inspect-patch.ts";
 import { join } from "node:path";
 import { inspect } from "./checks.ts";
 import type { Crew } from "./crew.ts";
@@ -39,6 +40,8 @@ export interface ShiftDeps {
   readonly repo: Repo;
   readonly crew: Crew;
   readonly patcher: Patcher;
+  readonly sonar?: SonarGate;
+  readonly inspector?: Inspector;
   readonly sleep: (ms: number) => Promise<void>;
   readonly now: () => number;
   /** Shares the shift as it stands. Called after every pass and at the end. */
@@ -93,6 +96,7 @@ export async function runShift(options: ShiftOptions, deps: ShiftDeps): Promise<
   );
   const context: PassContext = {
     repo, ledger, shiftDir, crew: deps.crew, patcher: deps.patcher,
+    ...(deps.sonar ? { sonar: deps.sonar } : {}), ...(deps.inspector ? { inspector: deps.inspector } : {}),
     reruns: plan.reruns, verifyRuns: plan.verifyRuns, maxAttempts: plan.maxAttempts,
   };
   const end = plan.last ? Number.POSITIVE_INFINITY : Date.parse(plan.endsAt);

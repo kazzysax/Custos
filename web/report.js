@@ -15,6 +15,16 @@ function diffView(diff) {
   return pre;
 }
 
+function stampRow(stamps) {
+  const row = element("ul", "stamps");
+  for (const stamp of stamps) {
+    const card = element("li", `stamp ${stamp.verdict.replace(" ", "-")}`);
+    card.append(element("b", "", stamp.by), element("mark", stamp.verdict.replace(" ", "-"), stamp.verdict), element("p", "", stamp.note));
+    row.append(card);
+  }
+  return row;
+}
+
 function fixView(fix, finding) {
   const section = element("section", `fix ${fix.verdict}`);
   const verified = fix.verdict === "verified";
@@ -28,6 +38,12 @@ function fixView(fix, finding) {
     const details = element("details");
     details.append(element("summary", "", `What ${finding.check} said`), element("pre", "", finding.detail));
     section.append(details);
+  }
+  if (fix.stamps?.length) section.append(element("h3", "", "Who approved it"), stampRow(fix.stamps));
+  if (fix.explanation) {
+    const order = element("details");
+    order.append(element("summary", "", "The work order Tirion received"), element("pre", "", fix.explanation));
+    section.append(order);
   }
   section.append(element("code", "branch", fix.branch), diffView(fix.diff));
   return section;

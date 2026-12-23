@@ -141,6 +141,8 @@ export function toMarkdown(report: Report): string {
       lines.push(
         "", `## ${fix.verdict === "verified" ? "Fix ready" : "Rejected patch"}: ${fix.branch}, attempt ${fix.attempt}`, "",
         `Written by ${fix.author}. ${fix.verdict === "verified" ? `Tests rerun ${fix.reruns} times by the Reviewer.` : fix.reasons.join(" ")}`,
+        ...(fix.stamps?.length ? ["", "| Checker | Verdict | Why | When |", "| --- | --- | --- | --- |", ...fix.stamps.map((stamp) => `| ${stamp.by} | ${stamp.verdict} | ${cell(stamp.note)} | ${stamp.at} |`)] : []),
+        ...(fix.explanation ? ["", `Work order: ${cell(fix.explanation)}`] : []),
         "", "```diff", fix.diff.trimEnd(), "```",
       );
     }

@@ -1,3 +1,4 @@
+import type { Inspector, SonarGate } from "./inspect-patch.ts";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -27,6 +28,8 @@ export interface PassContext {
   readonly reruns: number;
   readonly verifyRuns: number;
   readonly maxAttempts: number;
+  readonly sonar?: SonarGate;
+  readonly inspector?: Inspector;
 }
 
 export interface PassResult {

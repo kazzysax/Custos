@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SonarQube panel · Custos</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/gabarito.woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/sonar-panel.css">
+  <script type="module" src="/sonar-panel.js"></script>
+</head>
+<body class="sonar">
+  <nav class="top wrap" aria-label="Main">
+    <a class="brand" href="/"><img src="/mark.svg" alt="" width="34" height="34">Custos</a>
+    <a class="button small" href="/report">Morning report</a>
+  </nav>
+  <main class="wrap sonar-page">
+    <header class="intro">
+      <mark class="unchecked">Prototype with example data</mark>
+      <h1>Would SonarQube merge this?</h1>
+      <p class="lead">One patch, three answers from SonarQube, and what each one means for your merge.</p>
+    </header>
+
+    <div class="states" role="group" aria-label="SonarQube answer">
+      <button class="button state" type="button" data-state="passed" aria-pressed="true">Passed</button>
+      <button class="button state" type="button" data-state="sent-back" aria-pressed="false">Sent back</button>
+      <button class="button state" type="button" data-state="unconfirmed" aria-pressed="false">Could not confirm</button>
+    </div>
+
+    <section id="verdict" class="verdict" aria-live="polite" aria-atomic="true"></section>
+
+    <ol id="flow" class="flow" aria-label="Steps before merge"></ol>
+  </main>
+</body>
+</html>

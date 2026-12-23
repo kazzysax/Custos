@@ -159,6 +159,16 @@ button { cursor: pointer; }
 .fix details { margin-top: 14px; }
 .fix summary { cursor: pointer; font-weight: 650; }
 .fix details pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.fix h3 { margin: 26px 0 12px; font-size: 22px; }
+.stamps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 0 22px; padding: 0; list-style: none; }
+.stamp { padding: 16px 18px 18px; border-radius: 18px; background: var(--sand); }
+.stamp b { display: block; margin-bottom: 8px; font: 700 18px/1.2 var(--display); }
+.stamp p { margin-top: 10px; color: var(--soft); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.stamp.approved { background: #e3f6ec; }
+.stamp.refused { background: #fdecee; }
+mark.approved { background: #bdf0d3; color: #0e5231; }
+mark.refused { background: #fbd6de; color: #8e1f38; }
+mark.not-reached { background: #ebe6da; color: #57523f; }
 .diff { margin: 0; padding: 20px 0; border-radius: 20px; background: #0c1649; color: #dbe1ff; overflow-x: auto; line-height: 1.7; }
 .diff span { display: block; padding: 0 24px; min-width: max-content; }
 .diff .hunk { color: #9fb0f5; }

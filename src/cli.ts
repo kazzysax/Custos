@@ -1,3 +1,4 @@
+import { sonarGate, tirionInspector, type SonarGate } from "./inspect-patch.ts";
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +22,18 @@ custos publish --name <shift> [--repo <GitHub repo>] [--remove]
 Shifts on public GitHub repos appear on the public site as they run. Use --private, or set CUSTOS_PRIVATE=1, to keep them here.
 
 Run the same "shift" command again after a crash and it carries on from the last finished step.`;
+
+/** Repairs are scanned by the user's own SonarQube, with their own token. Without one the report claims no SonarQube approval. */
+function sonarSetup(): { sonar?: SonarGate } {
+  const token = process.env.SONAR_TOKEN;
+  if (!token) {
+    console.log("SonarQube is not checking repairs: set SONAR_TOKEN, and SONAR_HOST_URL if it is not SonarCloud");
+    return {};
+  }
+  const baseUrl = process.env.SONAR_HOST_URL ?? "https://sonarcloud.io";
+  const scanner = [process.execPath, join(ROOT, "node_modules", "@sonar", "scan", "bin", "sonar-scanner.js")];
+  return { sonar: sonarGate({ baseUrl, token, scanner }) };
+}
 
 const site = process.env.CUSTOS_SITE ? { site: process.env.CUSTOS_SITE } : {};
 
@@ -83,6 +96,8 @@ if (command === "shift" && values.repo) {
       repo: await Repo.open(values.repo, clone),
       crew: new Crew(),
       patcher: tirionPatcher(tirionBinary()),
+      inspector: tirionInspector(tirionBinary()),
+      ...sonarSetup(),
       sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
       now: Date.now,
       publish: share,

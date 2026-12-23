@@ -57,12 +57,24 @@ function commitRows(value: unknown): CommitRow[] {
   return value as unknown as CommitRow[];
 }
 
+const STAMP_BY = ["Checks", "SonarQube", "Tirion", "Reviewer"];
+const STAMP_VERDICTS = ["approved", "refused", "not reached"];
+
+function checkStamps(value: unknown): void {
+  demand(areFields(value) && value.length <= 8, "The approvals are malformed");
+  for (const stamp of value) {
+    const ok = STAMP_BY.includes(String(stamp.by)) && STAMP_VERDICTS.includes(String(stamp.verdict));
+    demand(ok && typeof stamp.note === "string" && isTime(stamp.at), "An approval is malformed");
+  }
+}
+
 function checkResults(value: unknown): void {
   demand(areFields(value), "The passes are missing");
   for (const { findings, fixes } of value) {
     demand(areFields(findings) && areFields(fixes), "A pass is incomplete");
     for (const fix of fixes) {
       demand(typeof fix.diff === "string" && typeof fix.branch === "string" && Array.isArray(fix.reasons), "A fix is incomplete");
+      if (fix.stamps !== undefined) checkStamps(fix.stamps);
     }
   }
 }

@@ -107,6 +107,16 @@ describe("the public site", () => {
     expect(files.size).toBe(0);
   });
 
+  it("keeps approvals, and refuses malformed ones", async () => {
+    const stamp = { by: "SonarQube", verdict: "approved", note: "gate passed", at: START };
+    const withStamps = (stamps: unknown): unknown => ({ key: KEY, report: { ...report, results: [{ pass: "p1", findings: [], fixes: [{ diff: "x", branch: "b", reasons: [], stamps }] }] }, ledger });
+    const good = setUp();
+    expect((await good.send(withStamps([stamp]))).status).toBe(200);
+    for (const bad of [[{ ...stamp, by: "Boss" }], [{ ...stamp, verdict: "great" }], [{ ...stamp, at: "never" }], "approved"]) {
+      expect((await setUp().send(withStamps(bad))).status).toBe(400);
+    }
+  });
+
   it("refuses a huge shift, and says when GitHub cannot be reached", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     expect((await setUp().send("x".repeat(4_000_001))).status).toBe(413);

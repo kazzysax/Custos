@@ -58,6 +58,14 @@ export interface Finding {
   readonly detail: string;
 }
 
+/** One checker's decision about a patch. A stamp exists only if that check really ran or was skipped by an earlier refusal. */
+export interface Stamp {
+  readonly by: "Checks" | "SonarQube" | "Tirion" | "Reviewer";
+  readonly verdict: "approved" | "refused" | "not reached";
+  readonly note: string;
+  readonly at: string;
+}
+
 export interface FixAttempt {
   readonly findingId: string;
   readonly attempt: number;
@@ -68,6 +76,8 @@ export interface FixAttempt {
   readonly verdict: "verified" | "rejected";
   readonly reasons: readonly string[];
   readonly reruns: number;
+  /** Absent in reports saved before approvals were recorded. */
+  readonly stamps?: readonly Stamp[];
 }
 
 export interface LedgerEntry {

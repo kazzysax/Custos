@@ -195,6 +195,70 @@ describe("runShift, end to end on a throwaway repo", () => {
     expect(events).not.toContain("verified");
   });
 
+  describe("approvals", () => {
+    const approve = { reasons: [] as string[], note: "fine" };
+    const stampsOf = (report: ReturnType<typeof buildReport>): string[][] =>
+      (report.results[0]?.fixes ?? []).map((fix) => (fix.stamps ?? []).map((stamp) => `${stamp.by}:${stamp.verdict}`));
+
+    it("stamps every checker that ran, and puts the table in the report", { timeout: 240_000 }, async () => {
+      const { deps, options, shiftDir } = await harness(goodPatch([]));
+      await runShift(options, { ...deps, sonar: () => Promise.resolve({ ...approve, note: "Quality gate passed" }), inspector: () => Promise.resolve({ ...approve, note: "Root cause fixed" }) });
+      const report = buildReport(shiftDir);
+      expect(stampsOf(report)).toEqual([["Checks:approved", "SonarQube:approved", "Tirion:approved", "Reviewer:approved"]]);
+      const markdown = readFileSync(join(shiftDir, "morning-report.md"), "utf8");
+      expect(markdown).toContain("| SonarQube | approved | Quality gate passed |");
+      expect(markdown).toContain("| Tirion | approved | Root cause fixed |");
+      expect(readLedger(join(shiftDir, "ledger.jsonl")).filter((entry) => entry.event === "stamp")).toHaveLength(4);
+    });
+
+    it("claims only the checks that are set up", { timeout: 240_000 }, async () => {
+      const { deps, options, shiftDir } = await harness(goodPatch([]));
+      await runShift(options, deps);
+      expect(stampsOf(buildReport(shiftDir))).toEqual([["Checks:approved", "Reviewer:approved"]]);
+    });
+
+    it("sends SonarQube's refusal back to the Engineer, then approves the second try", { timeout: 240_000 }, async () => {
+      const { deps, options, shiftDir, model } = await harness(goodPatch([]));
+      let scans = 0;
+      const sonar = (): Promise<{ reasons: string[]; note: string }> => {
+        scans += 1;
+        return Promise.resolve(scans === 1 ? { reasons: ["SonarQube issue in check.js:1: [MAJOR] ts:S1 - Do not do that."], note: "1 new issue" } : approve);
+      };
+      await runShift(options, { ...deps, sonar, inspector: () => Promise.resolve(approve) });
+      const fixes = buildReport(shiftDir).results[0]?.fixes ?? [];
+      expect(fixes.map((fix) => fix.verdict)).toEqual(["rejected", "verified"]);
+      expect(stampsOf(buildReport(shiftDir))[0]).toEqual(["Checks:approved", "SonarQube:refused", "Tirion:not reached", "Reviewer:not reached"]);
+      const engineer = model.requests.filter((request) => request.agent.name === "engineer");
+      expect(JSON.stringify(engineer.at(-1)?.messages)).toContain("Do not do that.");
+    });
+
+    it("refuses when Tirion's inspection does", { timeout: 240_000 }, async () => {
+      const { deps, options, shiftDir, model } = await harness(goodPatch([]));
+      await runShift(options, { ...deps, inspector: () => Promise.resolve({ reasons: ["Tirion's inspection refused it: hides the bug"], note: "hides the bug" }) });
+      const fixes = buildReport(shiftDir).results[0]?.fixes ?? [];
+      expect(fixes.every((fix) => fix.verdict === "rejected")).toBe(true);
+      expect(stampsOf(buildReport(shiftDir))[0]).toEqual(["Checks:approved", "Tirion:refused", "Reviewer:not reached"]);
+      expect(model.requests.some((request) => request.agent.name === "reviewer")).toBe(false);
+    });
+
+    it("refuses a patch that changes while it is being checked", { timeout: 240_000 }, async () => {
+      const { deps, options, shiftDir } = await harness(goodPatch([]));
+      const inspector = (dir: string): Promise<{ reasons: string[]; note: string }> => {
+        writeFileSync(join(dir, "sneaky.txt"), "x");
+        return Promise.resolve(approve);
+      };
+      await runShift(options, { ...deps, inspector });
+      const [first] = buildReport(shiftDir).results[0]?.fixes ?? [];
+      expect(first?.reasons.join(" ")).toContain("changed while it was being checked");
+    });
+
+    it("stamps a cheating patch as refused by the checks, with nobody else reached", { timeout: 240_000 }, async () => {
+      const { deps, options, shiftDir } = await harness(cheatingPatch([]));
+      await runShift(options, { ...deps, sonar: () => Promise.resolve(approve) });
+      expect(stampsOf(buildReport(shiftDir))[0]).toEqual(["Checks:refused", "SonarQube:not reached", "Reviewer:not reached"]);
+    });
+  });
+
   it("does not inspect the same commits again when the same shift is started after a crash", { timeout: 240_000 }, async () => {
     const orders: string[] = [];
     const first = await harness(goodPatch(orders), () => Promise.reject(new Error("power cut")));
