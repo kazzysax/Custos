@@ -266,7 +266,7 @@ describe("orders", () => {
 
   it("does not call a shift you stopped a crash", async () => {
     const runsDir = join(root, "stop-runs");
-    const worker = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "ignore" });
+    const worker = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "ignore", detached: true });
     const gone = new Promise((resolve) => worker.once("exit", resolve));
     const own = createOffice({ runsDir, webDir: join(root, "web"), start: ({ name }, onCrash) => {
       writeJsonAtomic(join(runsDir, name, "plan.json"), plan(name, "2024-01-01T00:00:00.000Z"));
